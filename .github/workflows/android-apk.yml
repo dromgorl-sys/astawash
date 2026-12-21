@@ -123,6 +123,22 @@ jobs:
           files: ${{ steps.apk.outputs.path }}
           generate_release_notes: true
 
+      - name: Publish latest Android APK for one-tap download
+        if: github.ref == 'refs/heads/main' && steps.signing.outputs.configured != 'true'
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: android-latest
+          name: Astawash Android APK (Latest Test Build)
+          body: |
+            Direct Android APK download for Astawash.
+
+            This is a debug-signed test build. It is suitable for initial installation and testing. A permanent release signing key should be configured before distributing updates, so future versions can update this installation without removing local data.
+          prerelease: true
+          make_latest: false
+          overwrite_files: true
+          fail_on_unmatched_files: true
+          files: ${{ steps.apk.outputs.path }}
+
       - name: Explain debug-build status
         if: steps.signing.outputs.configured != 'true'
         run: |
