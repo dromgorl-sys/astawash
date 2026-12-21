@@ -1,6 +1,6 @@
 # Android APK builds and GitHub Releases
 
-Astawash can build an Android APK on GitHub Actions. The workflow creates a debug APK for testing whenever you push to `main`/`master`, open a pull request, or run it manually. A version tag creates a **signed, updateable release APK** after you add a permanent signing key as GitHub Actions secrets.
+Astawash can build an Android APK on GitHub Actions. The workflow creates a debug APK for testing whenever you push to `main`/`master`, open a pull request, or run it manually — unless the release signing secrets below are configured, in which case every push to `main` builds a **signed release APK** instead.
 
 Every successful build on `main` is also published to the rolling `android-latest` GitHub Release as `Astawash-Android.apk`, giving a stable one-tap download link for Android phones:
 
@@ -8,7 +8,7 @@ Every successful build on `main` is also published to the rolling `android-lates
 https://github.com/dromgorl-sys/astawash/releases/download/android-latest/Astawash-Android.apk
 ```
 
-The APK is signed with a temporary debug key, so install it for testing; configure a permanent signing key (below) before you want future builds to update it in place without uninstalling first.
+With the four signing secrets configured, this APK is a release build signed with the permanent Astawash key (v1 + v2 + v3 signatures), so newer builds install as in-place updates. Pushing a version tag such as `v1.0.0` additionally publishes a versioned GitHub Release (`Astawash-Android-v1.0.0.apk`).
 
 ## 1. Push the project
 
@@ -33,10 +33,18 @@ A debug APK is signed with a temporary key created on the GitHub runner. It is n
 
 Do this on your own computer. Keep the generated `.jks` file and passwords private and backed up. **Never commit the keystore or passwords to GitHub.** The repository `.gitignore` excludes common keystore files.
 
-You need a JDK with `keytool` (Android Studio includes a suitable JDK). In PowerShell or a terminal, run:
+You need a JDK with `keytool` (Android Studio includes a suitable JDK), or OpenSSL. Create a PKCS12 keystore. In PowerShell or a terminal, run:
 
 ```sh
-keytool -genkeypair -v -keystore astawash-release.jks -storetype JKS -keyalg RSA -keysize 2048 -validity 10000 -alias astawash
+keytool -genkeypair -v -keystore astawash-release.p12 -storetype PKCS12 -keyalg RSA -keysize 2048 -validity 10000 -alias astawash
+```
+
+Or with OpenSSL:
+
+```sh
+openssl req -x509 -newkey rsa:2048 -keyout key.pem -out cert.pem -days 10000 -nodes -subj "/CN=Astawash/O=Astawash/C=ET" -sha256
+openssl pkcs12 -export -out astawash-release.p12 -inkey key.pem -in cert.pem -name astawash
+rm key.pem cert.pem
 ```
 
 Choose a strong keystore password. When keytool asks for the key password, press Enter to use the same password. Keep the keystore and password in a safe place. Losing this key means future versions cannot update the currently installed APK in place.
@@ -55,16 +63,16 @@ To get the Base64 text:
 **Windows PowerShell** (copies it to the clipboard):
 
 ```powershell
-[Convert]::ToBase64String([IO.File]::ReadAllBytes('.\astawash-release.jks')) | Set-Clipboard
+[Convert]::ToBase64String([IO.File]::ReadAllBytes('.\astawash-release.p12')) | Set-Clipboard
 ```
 
 **macOS/Linux**:
 
 ```sh
-base64 -w 0 astawash-release.jks
+base64 -w 0 astawash-release.p12
 ```
 
-On macOS, if `-w` is not supported, use `base64 astawash-release.jks | tr -d '\n'`.
+On macOS, if `-w` is not supported, use `base64 astawash-release.p12 | tr -d '\n'`.
 
 Paste the output into the `ASTAWASH_KEYSTORE_BASE64` secret. Do not paste it into a commit, issue, or chat.
 

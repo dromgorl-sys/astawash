@@ -44,7 +44,7 @@ jobs:
       - name: Generate the Capacitor Android project
         run: npm run cap:add:android
 
-      - name: Determine whether a signed release can be created
+      - name: Determine whether release signing is configured
         id: signing
         shell: bash
         env:
@@ -53,14 +53,14 @@ jobs:
           KEY_ALIAS: ${{ secrets.ASTAWASH_KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.ASTAWASH_KEY_PASSWORD }}
         run: |
-          if [[ "$GITHUB_REF_TYPE" == "tag" && -n "$KEYSTORE_BASE64" && -n "$KEYSTORE_PASSWORD" && -n "$KEY_ALIAS" && -n "$KEY_PASSWORD" ]]; then
+          if [[ -n "$KEYSTORE_BASE64" && -n "$KEYSTORE_PASSWORD" && -n "$KEY_ALIAS" && -n "$KEY_PASSWORD" ]]; then
             echo "configured=true" >> "$GITHUB_OUTPUT"
           else
             echo "configured=false" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Decode the release keystore
-        if: startsWith(github.ref, 'refs/tags/') && steps.signing.outputs.configured == 'true'
+        if: steps.signing.outputs.configured == 'true'
         shell: bash
         env:
           KEYSTORE_BASE64: ${{ secrets.ASTAWASH_KEYSTORE_BASE64 }}
@@ -74,11 +74,11 @@ jobs:
         run: node scripts/configure-android-build.cjs
 
       - name: Build signed release APK
-        if: startsWith(github.ref, 'refs/tags/') && steps.signing.outputs.configured == 'true'
+        if: steps.signing.outputs.configured == 'true'
         working-directory: android
         env:
           ASTAWASH_VERSION_CODE: ${{ github.run_number }}
-          ASTAWASH_VERSION_NAME: ${{ github.ref_name }}
+          ASTAWASH_VERSION_NAME: ${{ github.ref_type == 'tag' && github.ref_name || format('dev-{0}', github.run_number) }}
           ASTAWASH_KEYSTORE_PATH: astawash-release.jks
           ASTAWASH_KEYSTORE_PASSWORD: ${{ secrets.ASTAWASH_KEYSTORE_PASSWORD }}
           ASTAWASH_KEY_ALIAS: ${{ secrets.ASTAWASH_KEY_ALIAS }}
@@ -99,8 +99,13 @@ jobs:
         run: |
           mkdir -p release-output
           if [[ "${{ steps.signing.outputs.configured }}" == "true" ]]; then
-            cp android/app/build/outputs/apk/release/app-release.apk "release-output/Astawash-Android-${GITHUB_REF_NAME}.apk"
-            echo "path=release-output/Astawash-Android-${GITHUB_REF_NAME}.apk" >> "$GITHUB_OUTPUT"
+            if [[ "$GITHUB_REF_TYPE" == "tag" ]]; then
+              apk_name="Astawash-Android-${GITHUB_REF_NAME}.apk"
+            else
+              apk_name="Astawash-Android.apk"
+            fi
+            cp android/app/build/outputs/apk/release/app-release.apk "release-output/${apk_name}"
+            echo "path=release-output/${apk_name}" >> "$GITHUB_OUTPUT"
             echo "kind=signed-release" >> "$GITHUB_OUTPUT"
           else
             cp android/app/build/outputs/apk/debug/app-debug.apk "release-output/Astawash-Android.apk"
@@ -134,7 +139,7 @@ jobs:
           generate_release_notes: true
 
       - name: Remove stale APK assets from the rolling release
-        if: github.ref == 'refs/heads/main' && steps.signing.outputs.configured != 'true'
+        if: github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -145,7 +150,7 @@ jobs:
           done
 
       - name: Publish latest Android APK for one-tap download
-        if: github.ref == 'refs/heads/main' && steps.signing.outputs.configured != 'true'
+        if: github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v3
         with:
           tag_name: android-latest
@@ -155,7 +160,7 @@ jobs:
 
             **[Download Astawash-Android.apk](https://github.com/${{ github.repository }}/releases/download/android-latest/Astawash-Android.apk)**
 
-            This is a debug-signed test build. It is suitable for initial installation and testing. A permanent release signing key should be configured before distributing updates, so future versions can update this installation without removing local data.
+            ${{ steps.signing.outputs.configured == 'true' && 'This APK is signed with the permanent Astawash release key, so future builds can update it in place.' || 'This is a debug-signed test build. It is suitable for initial installation and testing only.' }}
           prerelease: false
           make_latest: true
           overwrite_files: true

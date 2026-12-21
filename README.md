@@ -30,7 +30,8 @@ Passports, IDs, medicine, food, subscriptions, warranties and vehicle papers, wi
 [**Download the latest Astawash APK**](https://github.com/dromgorl-sys/astawash/releases/download/android-latest/Astawash-Android.apk) — open this link on your Android phone, download the file, and allow installation when Android asks.
 
 - Browse all builds on [GitHub Releases](https://github.com/dromgorl-sys/astawash/releases).
-- The current APK is a debug-signed test build. A newer debug build cannot update an installed copy in place (Android rejects the signature mismatch), so configure a permanent signing key before distributing updates — see [docs/ANDROID_RELEASE.md](docs/ANDROID_RELEASE.md).
+- The APK is a release-signed build for **Android 7.0 and newer**. Future builds are signed with the same permanent key and update the app in place without losing your data.
+- Release signing is set up; see [docs/ANDROID_RELEASE.md](docs/ANDROID_RELEASE.md) for how the key is managed.
 
 ## Why this exists
 
