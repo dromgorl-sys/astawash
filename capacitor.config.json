@@ -1,0 +1,19 @@
+{
+  "appId": "com.astawash.app",
+  "appName": "አስታዋሽ",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "plugins": {
+    "LocalNotifications": {
+      "iconColor": "#0E3566",
+      "presentationOptions": [
+        "badge",
+        "sound",
+        "banner",
+        "list"
+      ],
+      "sound": "astawash_reminder.wav",
+      "smallIcon": "ic_stat_astawash"
+    }
+  }
+}

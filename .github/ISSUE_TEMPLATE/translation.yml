@@ -1,0 +1,21 @@
+name: Translation or wording fix
+description: Fix an Amharic or English phrase, or propose a new language
+labels: [translation, good first issue]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Where in the app?
+      placeholder: "e.g. Reminders screen, calendar export step 3"
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: Current text
+  - type: textarea
+    id: better
+    attributes:
+      label: Suggested text
+    validations:
+      required: true

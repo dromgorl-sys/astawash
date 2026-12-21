@@ -1,0 +1,14 @@
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
+
+# Generated Capacitor web build
+/www/
+/android/
+/ios/
+*.jks
+*.keystore
+/dist/

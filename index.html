@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="am" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0E3566">
+  <meta name="description" content="አስታዋሽ (Astawash) — Track expiry dates privately on your device and export calendar reminders.">
+  <meta name="color-scheme" content="light dark">
+  <title>አስታዋሽ (Astawash) — Expiry tracker</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-frame">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="Astawash home" data-nav="home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M20 4 33 9v9c0 8.2-5.5 14.8-13 18-7.5-3.2-13-9.8-13-18V9L20 4Z" fill="currentColor"/><path d="m13.4 20.1 4.3 4.3 9-9" fill="none" stroke="#F5A16D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="brand-copy"><strong>አስታዋሽ</strong><small>Astawash</small></span>
+      </a>
+      <div class="topbar-actions">
+        <span class="privacy-pill"><span class="privacy-dot"></span><span data-i18n="privateDevice">በስልክ ላይ</span></span>
+        <button class="icon-button" id="theme-toggle" type="button" aria-label="Toggle theme" title="Toggle theme">◐</button>
+        <button class="language-button" id="language-toggle" type="button" aria-label="Switch language">EN</button>
+      </div>
+    </header>
+
+    <div id="attention-banner" class="attention-banner" hidden aria-live="polite">
+      <div class="attention-symbol" aria-hidden="true">!</div>
+      <div class="attention-copy"><strong id="attention-title"></strong><span id="attention-message"></span></div>
+      <button type="button" class="banner-action" id="attention-open" data-i18n="view">አሳይ</button>
+      <button type="button" class="banner-close" id="attention-dismiss" aria-label="Dismiss">×</button>
+    </div>
+
+    <main id="main-view" class="main-view" tabindex="-1">
+      <div class="loading-state"><span class="loader"></span><span data-i18n="loading">በመጫን ላይ…</span></div>
+    </main>
+
+    <nav id="bottom-nav" class="bottom-nav" aria-label="Main navigation">
+      <button type="button" data-nav="home" class="nav-item active"><span class="nav-icon">⌂</span><span data-i18n="home">መነሻ</span></button>
+      <button type="button" data-nav="items" class="nav-item"><span class="nav-icon">▤</span><span data-i18n="items">ንብረቶች</span></button>
+      <button type="button" data-nav="alerts" class="nav-item"><span class="nav-icon">◷</span><span data-i18n="reminders">ማስታወሻ</span><span class="nav-count" id="nav-alert-count" hidden>0</span></button>
+      <button type="button" data-nav="settings" class="nav-item"><span class="nav-icon">⚙</span><span data-i18n="settings">ቅንብሮች</span></button>
+    </nav>
+  </div>
+
+  <input id="backup-file-input" type="file" accept="application/json,.json" hidden>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="native-notifications.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>

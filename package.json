@@ -1,0 +1,41 @@
+{
+  "name": "astawash",
+  "version": "1.0.0",
+  "description": "አስታዋሽ (Astawash): a private, offline-first expiry tracker with device-local reminders in the Android app and calendar export on the web.",
+  "private": true,
+  "license": "MIT",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node tests/date-ics.test.cjs",
+    "check": "node scripts/check-shell.cjs",
+    "verify": "npm test && npm run check",
+    "build:mobile": "node scripts/build-mobile.cjs",
+    "cap:add:android": "node scripts/prepare-android.cjs",
+    "cap:sync": "node scripts/prepare-android.cjs",
+    "cap:open:android": "npx cap open android",
+    "android:prepare": "node scripts/prepare-android.cjs",
+    "android:debug": "node scripts/build-android-debug.cjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "keywords": [
+    "pwa",
+    "ethiopia",
+    "amharic",
+    "ethiopian-calendar",
+    "expiry-tracker",
+    "offline-first",
+    "local-first",
+    "ics"
+  ],
+  "dependencies": {
+    "@capacitor/core": "^8.0.0",
+    "@capacitor/local-notifications": "^8.3.0"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^8.0.0",
+    "@capacitor/cli": "^8.0.0",
+    "esbuild": "^0.25.0"
+  }
+}

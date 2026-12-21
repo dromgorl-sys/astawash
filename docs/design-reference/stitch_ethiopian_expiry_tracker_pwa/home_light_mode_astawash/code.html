@@ -1,0 +1,458 @@
+<!DOCTYPE html><html lang="am"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>አስታዋሽ (Astawash) — መነሻ</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'navy-primary': '#0E3566',
+        'warm-orange': '#D96B27',
+        'light-primary': '#0E3566',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D6E3FF',
+        'light-on-primary-container': '#001B3D',
+        'light-secondary': '#B34E10',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFEDE6',
+        'light-on-secondary-container': '#552100',
+        'light-background': '#F6F7FA',
+        'light-on-background': '#1A1C1F',
+        'light-surface': '#F6F7FA',
+        'light-on-surface': '#1A1C1F',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF1F6',
+        'light-surface-container': '#E6E9F0',
+        'light-surface-container-high': '#DCE0E8',
+        'light-on-surface-variant': '#43474F',
+        'light-outline': '#747780',
+        'light-outline-variant': '#D3D7E0',
+        'light-expired': '#BA1A1A',
+        'light-on-expired': '#FFFFFF',
+        'light-expired-container': '#FFDAD6',
+        'light-on-expired-container': '#690005',
+        'light-urgent': '#B34E10',
+        'light-on-urgent': '#FFFFFF',
+        'light-urgent-container': '#FFEDE6',
+        'light-on-urgent-container': '#552100',
+        'light-soon': '#8A5A00',
+        'light-on-soon': '#FFFFFF',
+        'light-soon-container': '#FFF0CC',
+        'light-on-soon-container': '#4A2E00',
+        'light-fine': '#1B6E38',
+        'light-on-fine': '#FFFFFF',
+        'light-fine-container': '#D8F5E1',
+        'light-on-fine-container': '#0A3D1C',
+        'dark-primary': '#A9C7FF',
+        'dark-on-primary': '#053061',
+        'dark-primary-container': '#18447A',
+        'dark-on-primary-container': '#D6E3FF',
+        'dark-secondary': '#FFB690',
+        'dark-on-secondary': '#552100',
+        'dark-secondary-container': '#783100',
+        'dark-on-secondary-container': '#FFEDE6',
+        'dark-background': '#111318',
+        'dark-on-background': '#E3E2E7',
+        'dark-surface': '#111318',
+        'dark-on-surface': '#E3E2E7',
+        'dark-surface-container-lowest': '#0C0E12',
+        'dark-surface-container-low': '#1A1D24',
+        'dark-surface-container': '#21252E',
+        'dark-surface-container-high': '#2B303B',
+        'dark-on-surface-variant': '#C3C6D0',
+        'dark-outline': '#8D909A',
+        'dark-outline-variant': '#3B404C',
+        'dark-expired': '#FFB4AB',
+        'dark-on-expired': '#690005',
+        'dark-expired-container': '#690005',
+        'dark-on-expired-container': '#FFDAD6',
+        'dark-urgent': '#FFB690',
+        'dark-on-urgent': '#552100',
+        'dark-urgent-container': '#5C2500',
+        'dark-on-urgent-container': '#FFDBCB',
+        'dark-soon': '#F5C663',
+        'dark-on-soon': '#422B00',
+        'dark-soon-container': '#4E3400',
+        'dark-on-soon-container': '#FFE8B3',
+        'dark-fine': '#7ADBA0',
+        'dark-on-fine': '#00391B',
+        'dark-fine-container': '#0E4A26',
+        'dark-on-fine-container': '#D8F5E1',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+        'tap-min': '48px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Noto Sans Ethiopic"', 'sans-serif'],
+        'title': ['"Noto Sans Ethiopic"', 'sans-serif'],
+        'body': ['"Noto Sans Ethiopic"', 'sans-serif'],
+        'label': ['"Noto Sans Ethiopic"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface dark:bg-dark-surface dark:text-dark-on-surface antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-light-surface dark:bg-dark-surface flex flex-col pb-[152px]" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top App Header -->
+    <header class="px-lg pt-xl pb-md flex items-center justify-between gap-md">
+      <div class="flex items-center gap-md">
+        <div class="w-11 h-11 rounded-xl bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary flex items-center justify-center shadow-sm shrink-0">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">shield_lock</span>
+        </div>
+        <div>
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary dark:text-dark-primary" data-am="አስታዋሽ" data-en="Astawash">አስታዋሽ</h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-am="መረጃዎ ከስልክዎ አይወጣም" data-en="Your data never leaves your phone">መረጃዎ ከስልክዎ አይወጣም</p>
+        </div>
+      </div>
+
+      <!-- COMPONENT: chip-action (Language Toggle) -->
+      <button id="lang-toggle" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" aria-label="Switch language between Amharic and English" class="inline-flex items-center justify-center min-h-tap-min px-lg py-sm rounded-full bg-light-surface-container-lowest text-light-primary dark:bg-dark-surface-container dark:text-dark-primary border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md shadow-sm hover:bg-light-primary-container dark:hover:bg-dark-primary-container transition-colors duration-state-change ease-state-change shrink-0">
+        <span data-design-text-token="label-md" id="lang-toggle-label">አማ | EN</span>
+      </button>
+    </header>
+
+    <main class="px-lg flex flex-col gap-xl">
+
+      <!-- Today's Date & "3 items need attention" Summary Card -->
+      <section aria-label="Today and status overview" class="rounded-2xl bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-xl shadow-sm border border-light-outline-variant/50 dark:border-dark-outline-variant flex flex-col gap-lg">
+        <div class="flex items-start justify-between gap-md">
+          <div>
+            <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-am="የዛሬ ቀን" data-en="Today">የዛሬ ቀን</p>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface" data-am="ታኅሣሥ 10, 2019" data-en="Tahsas 10, 2019">ታኅሣሥ 10, 2019</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Dec 19, 2026</p>
+          </div>
+          <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-light-primary-container text-light-on-primary-container dark:bg-dark-primary-container dark:text-dark-on-primary-container font-label text-label-md shrink-0">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">offline_pin</span>
+            <span data-design-text-token="label-md" data-am="በስልክ ላይ" data-en="On device">በስልክ ላይ</span>
+          </span>
+        </div>
+
+        <div class="pt-xs border-t border-light-outline-variant/40 dark:border-dark-outline-variant flex flex-col gap-md">
+          <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-am="3 ነገሮች ትኩረት ይፈልጋሉ" data-en="3 items need attention">3 ነገሮች ትኩረት ይፈልጋሉ</p>
+
+          <!-- 3 Attention Counts: Expired, This week, This month -->
+          <div class="grid grid-cols-3 gap-sm">
+            <button type="button" data-filter="expired" class="status-filter-btn min-h-tap-min rounded-xl bg-light-expired-container text-light-on-expired-container dark:bg-dark-expired-container dark:text-dark-on-expired-container p-md flex flex-col items-start gap-xs text-left transition-transform duration-state-change active:scale-[0.98]">
+              <div class="flex items-center justify-between w-full">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">error</span>
+                <span data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile tabular-nums">1</span>
+              </div>
+              <span data-design-text-token="label-md" class="font-label text-label-md" data-am="ጊዜው አልፏል" data-en="Expired">ጊዜው አልፏል</span>
+            </button>
+
+            <button type="button" data-filter="urgent" class="status-filter-btn min-h-tap-min rounded-xl bg-light-urgent-container text-light-on-urgent-container dark:bg-dark-urgent-container dark:text-dark-on-urgent-container p-md flex flex-col items-start gap-xs text-left transition-transform duration-state-change active:scale-[0.98]">
+              <div class="flex items-center justify-between w-full">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">schedule</span>
+                <span data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile tabular-nums">1</span>
+              </div>
+              <span data-design-text-token="label-md" class="font-label text-label-md" data-am="በዚህ ሳምንት" data-en="This week">በዚህ ሳምንት</span>
+            </button>
+
+            <button type="button" data-filter="soon" class="status-filter-btn min-h-tap-min rounded-xl bg-light-soon-container text-light-on-soon-container dark:bg-dark-soon-container dark:text-dark-on-soon-container p-md flex flex-col items-start gap-xs text-left transition-transform duration-state-change active:scale-[0.98]">
+              <div class="flex items-center justify-between w-full">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">event_upcoming</span>
+                <span data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile tabular-nums">1</span>
+              </div>
+              <span data-design-text-token="label-md" class="font-label text-label-md" data-am="በዚህ ወር" data-en="This month">በዚህ ወር</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Calendar Sync Reminder Banner -->
+      <section aria-label="Calendar sync reminder" class="rounded-2xl bg-light-primary-container/60 dark:bg-dark-primary-container/40 border border-light-outline-variant/60 dark:border-dark-outline-variant p-lg flex flex-col gap-md">
+        <div class="flex items-start gap-md">
+          <span class="material-symbols-outlined text-[22px] text-light-primary dark:text-dark-primary shrink-0 mt-xs" aria-hidden="true">calendar_month</span>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface text-pretty" data-am="ማስታወሻዎችዎ በቀን መቁጠሪያዎ ላይ ከተጨመሩ 14 ቀናት አልፈዋል። ከዚያ ወዲህ 2 ነገሮች ተቀይረዋል።" data-en="Your reminders were last added to your calendar 14 days ago. 2 items have changed since.">ማስታወሻዎችዎ በቀን መቁጠሪያዎ ላይ ከተጨመሩ 14 ቀናት አልፈዋል። ከዚያ ወዲህ 2 ነገሮች ተቀይረዋል።</p>
+        </div>
+        <div class="flex justify-end">
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-xs min-h-tap-min px-xl py-sm rounded-full bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary font-label text-label-lg shadow-sm hover:opacity-95 active:scale-[0.98] transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">sync</span>
+            <span data-design-text-token="label-lg" data-am="ቀን መቁጠሪያውን አዘምን" data-en="Update calendar">ቀን መቁጠሪያውን አዘምን</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Upcoming Items List (Sorted by date, Grouped by status) -->
+      <section aria-label="Upcoming expirations" class="flex flex-col gap-lg">
+        <div class="flex items-center justify-between gap-sm">
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface" data-am="በቅርብ የሚያልቁ" data-en="Upcoming items">በቅርብ የሚያልቁ</h2>
+          <button id="reset-filter-btn" type="button" hidden class="min-h-tap-min px-md py-xs rounded-full bg-light-primary-container text-light-on-primary-container dark:bg-dark-primary-container dark:text-dark-on-primary-container font-label text-label-md">
+            <span data-design-text-token="label-md" data-am="ሁሉንም አሳይ" data-en="Show all">ሁሉንም አሳይ</span>
+          </button>
+        </div>
+
+        <div id="items-list" class="flex flex-col gap-lg">
+
+          <!-- Group 1: Expired -->
+          <div class="status-group flex flex-col gap-sm" data-status="expired">
+            <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-light-expired dark:text-dark-expired flex items-center gap-xs">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">error</span>
+              <span data-am="ጊዜው አልፏል" data-en="Expired">ጊዜው አልፏል</span>
+            </h3>
+            <!-- COMPONENT: card-interactive -->
+            <a href="#item-bolo" data-status="expired" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="item-card block rounded-2xl bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-lg shadow-sm border border-light-outline-variant/50 dark:border-dark-outline-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors duration-state-change ease-state-change">
+              <header class="flex items-start justify-between gap-md mb-sm">
+                <div class="flex items-start gap-md">
+                  <div class="w-11 h-11 rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container flex items-center justify-center text-light-primary dark:text-dark-primary shrink-0">
+                    <span class="material-symbols-outlined text-[22px]" aria-hidden="true">directions_car</span>
+                  </div>
+                  <div>
+                    <h4 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-am="የመኪና ቦሎ እና ኢንሹራንስ" data-en="Vehicle Bolo &amp; Insurance">የመኪና ቦሎ እና ኢንሹራንስ</h4>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-am="የመኪና ሰነድ" data-en="Vehicle papers">የመኪና ሰነድ</p>
+                  </div>
+                </div>
+                <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-light-expired-container text-light-on-expired-container dark:bg-dark-expired-container dark:text-dark-on-expired-container font-label text-label-md shrink-0">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">error</span>
+                  <span data-design-text-token="label-md" data-am="ከ8 ቀናት በፊት" data-en="8 days ago">ከ8 ቀናት በፊት</span>
+                </span>
+              </header>
+              <div class="pl-[56px]">
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-am="ታኅሣሥ 02, 2019" data-en="Tahsas 02, 2019">ታኅሣሥ 02, 2019</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Dec 11, 2026</p>
+              </div>
+            </a>
+          </div>
+
+          <!-- Group 2: This week (Within 7 days) -->
+          <div class="status-group flex flex-col gap-sm" data-status="urgent">
+            <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-light-urgent dark:text-dark-urgent flex items-center gap-xs">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">schedule</span>
+              <span data-am="በዚህ ሳምንት" data-en="This week">በዚህ ሳምንት</span>
+            </h3>
+            <!-- COMPONENT: card-interactive -->
+            <a href="#item-passport" data-status="urgent" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="item-card block rounded-2xl bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-lg shadow-sm border border-light-outline-variant/50 dark:border-dark-outline-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors duration-state-change ease-state-change">
+              <header class="flex items-start justify-between gap-md mb-sm">
+                <div class="flex items-start gap-md">
+                  <div class="w-11 h-11 rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container flex items-center justify-center text-light-primary dark:text-dark-primary shrink-0">
+                    <span class="material-symbols-outlined text-[22px]" aria-hidden="true">badge</span>
+                  </div>
+                  <div>
+                    <h4 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-am="የኢትዮጵያ ፓስፖርት" data-en="Ethiopian Passport">የኢትዮጵያ ፓስፖርት</h4>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-am="መታወቂያ እና ፓስፖርት" data-en="Passports &amp; IDs">መታወቂያ እና ፓስፖርት</p>
+                  </div>
+                </div>
+                <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-light-urgent-container text-light-on-urgent-container dark:bg-dark-urgent-container dark:text-dark-on-urgent-container font-label text-label-md shrink-0">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">schedule</span>
+                  <span data-design-text-token="label-md" data-am="በ5 ቀናት ውስጥ" data-en="in 5 days">በ5 ቀናት ውስጥ</span>
+                </span>
+              </header>
+              <div class="pl-[56px]">
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-am="ታኅሣሥ 15, 2019" data-en="Tahsas 15, 2019">ታኅሣሥ 15, 2019</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Dec 24, 2026</p>
+              </div>
+            </a>
+          </div>
+
+          <!-- Group 3: This month (Within 30 days) -->
+          <div class="status-group flex flex-col gap-sm" data-status="soon">
+            <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-light-soon dark:text-dark-soon flex items-center gap-xs">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">event_upcoming</span>
+              <span data-am="በዚህ ወር" data-en="This month">በዚህ ወር</span>
+            </h3>
+            <!-- COMPONENT: card-interactive -->
+            <a href="#item-medicine" data-status="soon" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="item-card block rounded-2xl bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-lg shadow-sm border border-light-outline-variant/50 dark:border-dark-outline-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors duration-state-change ease-state-change">
+              <header class="flex items-start justify-between gap-md mb-sm">
+                <div class="flex items-start gap-md">
+                  <div class="w-11 h-11 rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container flex items-center justify-center text-light-primary dark:text-dark-primary shrink-0">
+                    <span class="material-symbols-outlined text-[22px]" aria-hidden="true">medication</span>
+                  </div>
+                  <div>
+                    <h4 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-am="የደም ግፊት መድኃኒት" data-en="Blood Pressure Medicine">የደም ግፊት መድኃኒት</h4>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-am="መድኃኒት" data-en="Medicine">መድኃኒት</p>
+                  </div>
+                </div>
+                <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-light-soon-container text-light-on-soon-container dark:bg-dark-soon-container dark:text-dark-on-soon-container font-label text-label-md shrink-0">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">event_upcoming</span>
+                  <span data-design-text-token="label-md" data-am="በ12 ቀናት ውስጥ" data-en="in 12 days">በ12 ቀናት ውስጥ</span>
+                </span>
+              </header>
+              <div class="pl-[56px]">
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-am="ታኅሣሥ 22, 2019" data-en="Tahsas 22, 2019">ታኅሣሥ 22, 2019</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Dec 31, 2026</p>
+              </div>
+            </a>
+          </div>
+
+          <!-- Group 4: Fine (Later) -->
+          <div class="status-group flex flex-col gap-sm" data-status="fine">
+            <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-light-fine dark:text-dark-fine flex items-center gap-xs">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+              <span data-am="ደህና ነው" data-en="Fine">ደህና ነው</span>
+            </h3>
+            <!-- COMPONENT: card-interactive -->
+            <a href="#item-internet" data-status="fine" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="item-card block rounded-2xl bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-lg shadow-sm border border-light-outline-variant/50 dark:border-dark-outline-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors duration-state-change ease-state-change">
+              <header class="flex items-start justify-between gap-md mb-sm">
+                <div class="flex items-start gap-md">
+                  <div class="w-11 h-11 rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container flex items-center justify-center text-light-primary dark:text-dark-primary shrink-0">
+                    <span class="material-symbols-outlined text-[22px]" aria-hidden="true">subscriptions</span>
+                  </div>
+                  <div>
+                    <h4 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-am="የቤት ኢንተርኔት ክፍያ" data-en="Home Internet Plan">የቤት ኢንተርኔት ክፍያ</h4>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-am="የደንበኝነት ምዝገባ" data-en="Subscription">የደንበኝነት ምዝገባ</p>
+                  </div>
+                </div>
+                <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-light-fine-container text-light-on-fine-container dark:bg-dark-fine-container dark:text-dark-on-fine-container font-label text-label-md shrink-0">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span>
+                  <span data-design-text-token="label-md" data-am="በ62 ቀናት ውስጥ" data-en="in 62 days">በ62 ቀናት ውስጥ</span>
+                </span>
+              </header>
+              <div class="pl-[56px]">
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-am="የካቲት 12, 2019" data-en="Yekatit 12, 2019">የካቲት 12, 2019</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Feb 19, 2027</p>
+              </div>
+            </a>
+          </div>
+
+        </div>
+      </section>
+    </main>
+
+    <!-- Floating "+ Add" Action Button (Primary Action) -->
+    <!-- COMPONENT: button-with-icon -->
+    <div class="fixed bottom-[88px] left-1/2 -translate-x-1/2 w-full max-w-[390px] px-lg flex justify-end pointer-events-none z-30">
+      <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="pointer-events-auto inline-flex items-center justify-center gap-sm min-h-tap-min px-xl py-md rounded-full bg-light-secondary text-light-on-secondary dark:bg-dark-secondary dark:text-dark-on-secondary font-label text-label-lg shadow-lg hover:opacity-95 active:scale-[0.98] transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">add</span>
+        <span data-design-text-token="label-lg" data-am="ጨምር" data-en="Add">ጨምር</span>
+      </button>
+    </div>
+
+    <!-- Bottom Tab Bar Navigation -->
+    <!-- COMPONENT: tabs-with-icon -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-20">
+      <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon">
+        <div role="tablist" aria-label="Bottom navigation" class="grid grid-cols-4 items-center bg-light-surface-container-lowest dark:bg-dark-surface-container-low border-t border-light-outline-variant dark:border-dark-outline-variant px-xs py-xs rounded-t-xl shadow-md">
+          <button role="tab" id="tab-home" aria-selected="true" aria-controls="panel-home" tabindex="0" class="flex flex-col items-center justify-center min-h-tap-min gap-xs py-xs rounded-lg text-light-primary dark:text-dark-primary font-label text-label-sm">
+            <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+            <span data-design-text-token="label-sm" data-am="መነሻ" data-en="Home">መነሻ</span>
+          </button>
+          <button role="tab" id="tab-items" aria-selected="false" aria-controls="panel-items" tabindex="-1" class="flex flex-col items-center justify-center min-h-tap-min gap-xs py-xs rounded-lg text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">inventory_2</span>
+            <span data-design-text-token="label-sm" data-am="ንብረቶች" data-en="Items">ንብረቶች</span>
+          </button>
+          <button role="tab" id="tab-reminders" aria-selected="false" aria-controls="panel-reminders" tabindex="-1" class="flex flex-col items-center justify-center min-h-tap-min gap-xs py-xs rounded-lg text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">notifications</span>
+            <span data-design-text-token="label-sm" data-am="ማስታወሻ" data-en="Reminders">ማስታወሻ</span>
+          </button>
+          <button role="tab" id="tab-settings" aria-selected="false" aria-controls="panel-settings" tabindex="-1" class="flex flex-col items-center justify-center min-h-tap-min gap-xs py-xs rounded-lg text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-sm" data-am="ቅንብሮች" data-en="Settings">ቅንብሮች</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      var currentLang = 'am';
+      var langBtn = document.getElementById('lang-toggle');
+      var langLabel = document.getElementById('lang-toggle-label');
+      var translatables = document.querySelectorAll('[data-am][data-en]');
+
+      if (langBtn) {
+        langBtn.addEventListener('click', function () {
+          currentLang = currentLang === 'am' ? 'en' : 'am';
+          document.documentElement.lang = currentLang;
+          translatables.forEach(function (el) {
+            el.textContent = el.getAttribute('data-' + currentLang);
+          });
+          if (langLabel) {
+            langLabel.textContent = currentLang === 'am' ? 'አማ | EN' : 'EN | አማ';
+          }
+        });
+      }
+
+      var filterBtns = document.querySelectorAll('.status-filter-btn');
+      var statusGroups = document.querySelectorAll('.status-group');
+      var resetBtn = document.getElementById('reset-filter-btn');
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var target = btn.getAttribute('data-filter');
+          statusGroups.forEach(function (group) {
+            group.hidden = group.getAttribute('data-status') !== target;
+          });
+          if (resetBtn) resetBtn.hidden = false;
+        });
+      });
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', function () {
+          statusGroups.forEach(function (group) {
+            group.hidden = false;
+          });
+          resetBtn.hidden = true;
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
