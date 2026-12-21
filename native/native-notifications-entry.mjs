@@ -2,11 +2,9 @@ import { Capacitor } from '@capacitor/core';
 import { LocalNotifications } from '@capacitor/local-notifications';
 import { Filesystem, Directory, Encoding } from '@capacitor/filesystem';
 import { Share } from '@capacitor/share';
+import { FileOpener } from '@capawesome-team/capacitor-file-opener';
 
 const CHANNEL_ID = 'astawash-reminders';
-// TEMPORARY test notification: kept out of the reminder sync so it survives
-// reschedules and can be removed together with the Settings test button.
-const TEST_NOTIFICATION_ID = 2147483000;
 let syncQueue = Promise.resolve();
 let channelReady = false;
 
@@ -78,9 +76,8 @@ function sync(notifications = []) {
     // pending set so edits, deletes, imports and repeated syncs cannot leave stale alarms.
     const pending = await LocalNotifications.getPending();
     const pendingIds = (pending?.notifications || [])
-      .map((entry) => Number(entry.id))
-      .filter((id) => Number.isInteger(id) && id !== TEST_NOTIFICATION_ID)
-      .map((id) => ({ id }));
+      .map((entry) => ({ id: Number(entry.id) }))
+      .filter((entry) => Number.isInteger(entry.id));
     if (pendingIds.length) await LocalNotifications.cancel({ notifications: pendingIds });
 
     const normalized = (notifications || []).map((notification) => ({
@@ -110,36 +107,12 @@ function sync(notifications = []) {
   return syncQueue;
 }
 
-// TEMPORARY: schedule a single test notification a few seconds from now using
-// the same channel, sound and wake behaviour as real expiry reminders.
-async function scheduleTestNotification({ title = 'Astawash test reminder', body = 'Test notification', delaySeconds = 10 } = {}) {
-  if (!isNative()) throw new Error('Test notifications are only available in the installed app.');
-  await ensureAndroidChannel();
-  const delay = Math.max(1, Number(delaySeconds) || 10);
-  const at = new Date(Date.now() + delay * 1000);
-  await LocalNotifications.schedule({
-    notifications: [{
-      id: TEST_NOTIFICATION_ID,
-      title: String(title).slice(0, 80),
-      body: String(body).slice(0, 240),
-      schedule: { at, allowWhileIdle: true },
-      isExactNotification: false,
-      channelId: CHANNEL_ID,
-      sound: 'astawash_reminder.wav',
-      foreground: true,
-      extra: { source: 'astawash', test: true }
-    }]
-  });
-  return { id: TEST_NOTIFICATION_ID, at: at.toISOString() };
-}
-
 async function addActionListener(callback) {
   if (!isNative() || typeof callback !== 'function') return null;
   return LocalNotifications.addListener('localNotificationActionPerformed', callback);
 }
 
-async function shareFile({ filename, content, title = 'Astawash', dialogTitle = 'Share' }) {
-  if (!isNative()) throw new Error('Native sharing is not available.');
+async function writeCacheFile(filename, content) {
   const safeName = String(filename || 'astawash.txt').replace(/[^a-zA-Z0-9._-]/g, '_');
   const written = await Filesystem.writeFile({
     path: safeName,
@@ -147,15 +120,14 @@ async function shareFile({ filename, content, title = 'Astawash', dialogTitle = 
     directory: Directory.Cache,
     encoding: Encoding.UTF8
   });
+  return written.uri;
+}
+
+async function shareUri(uri, { title = 'Astawash', dialogTitle = 'Share' } = {}) {
   try {
-    // Opens the Android share sheet with the file attached (for example an
-    // .ics file offered to the user's calendar app). The chooser result is
-    // reported back by the Share plugin; a cancelled chooser rejects.
-    const result = await Share.share({
-      title,
-      dialogTitle,
-      files: [written.uri]
-    });
+    // Opens the Android share sheet with the file attached. The chooser result
+    // is reported back by the Share plugin; a cancelled chooser rejects.
+    const result = await Share.share({ title, dialogTitle, files: [uri] });
     return { shared: true, activityType: result?.activityType || '' };
   } catch (error) {
     const message = String(error?.message || '');
@@ -168,17 +140,42 @@ async function shareFile({ filename, content, title = 'Astawash', dialogTitle = 
   }
 }
 
+async function shareFile({ filename, content, title = 'Astawash', dialogTitle = 'Share' }) {
+  if (!isNative()) throw new Error('Native sharing is not available.');
+  const uri = await writeCacheFile(filename, content);
+  return shareUri(uri, { title, dialogTitle });
+}
+
+async function openCalendarFile({ filename, content, title = 'Astawash', dialogTitle = 'Share' }) {
+  if (!isNative()) throw new Error('Native calendar opening is not available.');
+  const uri = await writeCacheFile(filename, content);
+  if (getPlatform() === 'android') {
+    try {
+      // Hand the .ics straight to the calendar app (ACTION_VIEW with
+      // text/calendar). Android opens the default calendar app directly, or
+      // shows the calendar apps that can import the file.
+      await FileOpener.openFile({ path: uri, mimeType: 'text/calendar' });
+      return { opened: true };
+    } catch (error) {
+      console.warn('Astawash could not open a calendar app directly; falling back to the share panel:', error);
+    }
+  }
+  // No calendar handler (or a non-Android platform): fall back to the share panel.
+  const result = await shareUri(uri, { title, dialogTitle });
+  return { opened: false, ...result };
+}
+
 window.AstawashNativeNotifications = {
   isNative,
   getPlatform,
   checkPermissions,
   requestPermissions,
   sync,
-  addActionListener,
-  scheduleTestNotification
+  addActionListener
 };
 
 window.AstawashNativeShare = {
   isNative,
-  shareFile
+  shareFile,
+  openCalendarFile
 };

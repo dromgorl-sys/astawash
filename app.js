@@ -63,8 +63,8 @@ const STRINGS = {
     chooseItems: 'ደረጃ 1 · ነገሮችን ይምረጡ', downloadStep: 'ደረጃ 2 · ይክፈቱ ወይም ያውርዱ', finishStep: 'ደረጃ 3 · ያስገቡ', selectAll: 'ሁሉንም ምረጥ', selectedItems: 'የተመረጡ ነገሮች', reminderTimes: 'የማስታወሻ ጊዜያት', continue: 'ቀጥል', downloadICS: 'የቀን መቁጠሪያ ፋይል አውርድ',
     calendarPrivacy: 'ይህ ፋይል በስልክዎ ላይ በአካባቢው ይፈጠራል። የንብረት ዝርዝሮችዎ ወደ ሰርቨር አይላኩም።', calendarReminderScope: 'እያንዳንዱ ንብረት የተቀመጠለትን የራሱን የማስታወሻ ጊዜ ይጠቀማል።', readyFileBody: 'ወደ ቀን መቁጠሪያ ላክ የሚለውን ይጫኑ። የ.ics ፋይል ማጋራትን የሚደግፉ ብራውዘሮች የመሳሪያውን የማጋሪያ ምናሌ ይከፍታሉ፤ ሌሎቹ ፋይሉን ለማስገባት ያወርዳሉ።',
     sendToCalendar: 'ወደ ቀን መቁጠሪያ ላክ', downloadFallback: 'ፋይሉን አውርድ', calendarShareHint: 'የቀን መቁጠሪያ መተግበሪያ ይምረጡና ክስተቶቹን ማከል ያረጋግጡ።', calendarActionHint: 'ይህ ብራውዘር ፋይል ማጋራትን ከደገፈ የማጋሪያ ምናሌውን ያሳያል። ካልደገፈ የ.ics ፋይሉ ይወርዳል፤ ከFiles/Downloads ከፍተው ወደ ቀን መቁጠሪያ ያስገቡ።',
-    calendarShareSent: 'የቀን መቁጠሪያ ፋይሉ ወደ መሳሪያዎ ተልኳል።', calendarShareCancelled: 'ማጋራቱ ተሰርዟል። እንደገና መሞከር ይችላሉ።', calendarShareUnavailable: 'የቀን መቁጠሪያ ፋይሉን ማጋራት አልተቻለም። ከታች ያለውን «ፋይሉን አውርድ» ቁልፍ ይጠቀሙ።', calendarDownloadFallbackNotice: 'ይህ ብራውዘር የቀን መቁጠሪያ ፋይል በቀጥታ ማጋራትን አይደግፍም። .ics ፋይሉ ወርዷል፤ ከFiles/Downloads ከፍተው ወደ Calendar ያስገቡ።', calendarShareErrorManual: 'የማጋራት ሙከራው አልተሳካም። ከታች ያለውን «ፋይሉን አውርድ» ቁልፍ ይጠቀሙ።', calendarShareErrorNative: 'የማጋሪያ ምናሌውን መክፈት አልተቻለም። እንደገና ይሞክሩ።', calendarActionHintNative: 'ከማጋሪያ ምናሌው ውስጥ የቀን መቁጠሪያ መተግበሪያዎን ይምረጡና ክስተቶቹን ማከል ያረጋግጡ።',
-    calendarShareDoneBody: 'በማጋሪያ ምናሌው ውስጥ Calendar ከታየ ይምረጡትና Add/Save ያረጋግጡ። ካልታየ .ics ፋይሉን ወደ Files ያስቀምጡና ከዚያ ይክፈቱት።', calendarDownloadDoneBody: 'የ.ics ፋይሉ ወርዷል። ከDownloads ወይም Files ይክፈቱትና ወደ ቀን መቁጠሪያ ያስገቡ።',
+    calendarShareSent: 'የቀን መቁጠሪያ ፋይሉ ወደ መሳሪያዎ ተልኳል።', calendarShareCancelled: 'ማጋራቱ ተሰርዟል። እንደገና መሞከር ይችላሉ።', calendarShareUnavailable: 'የቀን መቁጠሪያ ፋይሉን ማጋራት አልተቻለም። ከታች ያለውን «ፋይሉን አውርድ» ቁልፍ ይጠቀሙ።', calendarDownloadFallbackNotice: 'ይህ ብራውዘር የቀን መቁጠሪያ ፋይል በቀጥታ ማጋራትን አይደግፍም። .ics ፋይሉ ወርዷል፤ ከFiles/Downloads ከፍተው ወደ Calendar ያስገቡ።', calendarShareErrorManual: 'የማጋራት ሙከራው አልተሳካም። ከታች ያለውን «ፋይሉን አውርድ» ቁልፍ ይጠቀሙ።', calendarShareErrorNative: 'የቀን መቁጠሪያ መተግበሪያውን ወይም የማጋሪያ ምናሌውን መክፈት አልተቻለም። እንደገና ይሞክሩ።', calendarActionHintNative: 'ከ.ics ፋይሉ ጋር የቀን መቁጠሪያ መተግበሪያዎን ይከፍታል። የቀን መቁጠሪያ መተግበሪያ ካልተገኘ የማጋሪያ ምናሌው ይታያል።',
+    calendarShareDoneBody: 'በማጋሪያ ምናሌው ውስጥ Calendar ከታየ ይምረጡትና Add/Save ያረጋግጡ። ካልታየ .ics ፋይሉን ወደ Files ያስቀምጡና ከዚያ ይክፈቱት።', calendarOpened: 'The calendar app was opened. Confirm adding the events.', calendarOpenedDoneBody: 'Your calendar app was opened with the events. Review them and confirm Import, Save or Add. Astawash cannot verify that the events were imported.', androidOpenInstruction: 'Review the events in your calendar app, then tap Save, Import or Add. If no calendar app opened, return to Astawash and try again.', calendarOpened: 'የቀን መቁጠሪያ መተግበሪያው ተከፍቷል። ክስተቶቹን ማከል ያረጋግጡ።', calendarOpenedDoneBody: 'የቀን መቁጠሪያ መተግበሪያዎ ከክስተቶቹ ጋር ተከፍቷል። ይመልከቱና Import፣ Save ወይም Add ያረጋግጡ። አስታዋሽ ክስተቶቹ መግባታቸውን ማረጋገጥ አይችልም።', androidOpenInstruction: 'በቀን መቁጠሪያ መተግበሪያዎ ውስጥ ክስተቶቹን ይመልከቱ፣ ከዚያ Save፣ Import ወይም Add ይንኩ። የቀን መቁጠሪያ መተግበሪያ ካልተከፈተ ወደ አስታዋሽ ተመልሰው እንደገና ይሞክሩ።', calendarDownloadDoneBody: 'የ.ics ፋይሉ ወርዷል። ከDownloads ወይም Files ይክፈቱትና ወደ ቀን መቁጠሪያ ያስገቡ።',
     android: 'አንድሮይድ', iphone: 'አይፎን', androidInstruction: 'የወረደውን .ics ፋይል ከFiles ወይም Downloads ይክፈቱ፣ ከዚያ Calendar መተግበሪያን ይምረጡና Import/Add ያረጋግጡ።',
     iphoneInstruction: 'የ.ics ፋይሉን ከFiles ወይም Safari ይክፈቱ። ካስፈለገ Share በመጫን Calendar ይምረጡና Add All ያረጋግጡ።', androidShareInstruction: 'Calendar በማጋሪያ ምናሌው ውስጥ ከታየ ይምረጡና Import/Add ያረጋግጡ። ካልታየ ፋይሉን ያስቀምጡና ከFiles/Downloads ይክፈቱት።', iphoneShareInstruction: 'Calendar ከታየ ይምረጡና Add All ያረጋግጡ። ካልታየ ፋይሉን ወደ Files ያስቀምጡና ከዚያ ይክፈቱት።',
     finishNote: 'ፋይሉን ማውረድ ብቻ በቀን መቁጠሪያ ውስጥ አያስገባውም። ቀድሞ የገባ የአስታዋሽ ክስተት ካለ አዲሱን ከማስገባት በፊት አሮጌውን ያስወግዱ ወይም ያዘምኑ።', homeAgain: 'ወደ መነሻ ተመለስ',
@@ -72,7 +72,7 @@ const STRINGS = {
     settingsTitle: 'ቅንብሮች', language: 'ቋንቋ', defaultCalendar: 'ነባሪ ቀን መቁጠሪያ', darkMode: 'ጨለማ ገጽታ', defaultReminders: 'ነባሪ የማስታወሻ ጊዜያት',
     backupTitle: 'መጠባበቂያ (Backup)', backupBody: 'ወደ አዲስ ስልክ ሲቀይሩ የንብረት ዝርዝርዎን ፋይል ያውርዱ።', exportBackup: 'መጠባበቂያ አውርድ', importBackup: 'መጠባበቂያ አስገባ',
     privacyTitle: 'ግላዊነት', privacyBody: 'አስታዋሽ መለያ አይጠይቅም። ዝርዝሮችዎ በዚህ መሣሪያ ላይ ብቻ ይቀመጣሉ።', reminderTitle: 'ማስታወሻዎች እንዴት ይሰራሉ?', reminderBody: 'በተጫነው የስልክ መተግበሪያ ውስጥ አስታዋሽ ማንቂያዎችን በራሱ ያቀዳል። ቀን መቁጠሪያ ወይም ኢንተርኔት አያስፈልግም።',
-    nativeNotificationsTitle: 'የስልክ ማንቂያዎች', nativeNotificationsBodyNative: 'አስታዋሽ የተመረጡትን የማስታወሻ ጊዜያት በስልኩ ላይ በቀጥታ ያቀዳል። የቀን መቁጠሪያ አያስፈልግም።', nativeNotificationsBodyWeb: 'ቀጥተኛ የስልክ ማንቂያዎች በAndroid ላይ በተጫነው የAstawash መተግበሪያ ውስጥ ይሰራሉ። በዚህ ብራውዘር ውስጥ የቀን መቁጠሪያ ፋይል ወደ ቀን መቁጠሪያ ማስገባትን ይጠቀሙ።', nativeNotificationsEnable: 'የስልክ ማንቂያዎችን አንቃ', nativeNotificationsUpdate: 'ማንቂያዎችን አዘምን', nativeNotificationsGranted: 'የማንቂያ ፈቃድ ተሰጥቷል።', nativeNotificationsDenied: 'የማንቂያ ፈቃድ አልተሰጠም። በስልኩ ቅንብሮች ውስጥ ማንቂያዎችን ያንቁ።', nativeNotificationsPrompt: 'ማንቂያዎች ገና አልተነቁም።', nativeNotificationsUnsupported: 'በዚህ ብራውዘር ውስጥ የሚሰራ ቀጥተኛ የስልክ ማንቂያ የለም።', nativeNotificationsCount: '{{count}} ማንቂያዎች በስልኩ ላይ ተዘጋጅተዋል።', nativeNotificationsSavedScheduled: 'ንብረቱ ተቀምጧል፤ የስልክ ማንቂያዎች ተዘጋጅተዋል።', nativeNotificationsSavedPermissionNeeded: 'ንብረቱ ተቀምጧል። ማንቂያዎችን ለማግኘት የማሳወቂያ ፈቃድ ይስጡ።', nativeNotificationsLimit: '{{count}} ተጨማሪ ማንቂያዎች በመሣሪያው የማንቂያ ገደብ ምክንያት አልተዘጋጁም። አስታዋሽን በኋላ እንደገና ይክፈቱ።', nativeNotificationsApproximate: 'በAndroid ላይ የባትሪ ቁጠባ ወይም የስርዓት አስተዳደር ማንቂያውን በጥቂት ሊያዘገይ ይችላል።', nativeTestButton: 'የሙከራ ማሳወቂያ ላክ (10 ሰከንድ)', nativeTestScheduled: 'የሙከራ ማሳወቂያው በ10 ሰከንድ ውስጥ ይመጣል። መተግበሪያውን ዝጉ ወይም ስክሪኑን አጥፉና ይመልከቱ።', nativeTestFailed: 'የሙከራ ማሳወቂያውን ማቀድ አልተቻለም።',
+    nativeNotificationsTitle: 'የስልክ ማንቂያዎች', nativeNotificationsBodyNative: 'አስታዋሽ የተመረጡትን የማስታወሻ ጊዜያት በስልኩ ላይ በቀጥታ ያቀዳል። የቀን መቁጠሪያ አያስፈልግም።', nativeNotificationsBodyWeb: 'ቀጥተኛ የስልክ ማንቂያዎች በAndroid ላይ በተጫነው የAstawash መተግበሪያ ውስጥ ይሰራሉ። በዚህ ብራውዘር ውስጥ የቀን መቁጠሪያ ፋይል ወደ ቀን መቁጠሪያ ማስገባትን ይጠቀሙ።', nativeNotificationsEnable: 'የስልክ ማንቂያዎችን አንቃ', nativeNotificationsUpdate: 'ማንቂያዎችን አዘምን', nativeNotificationsGranted: 'የማንቂያ ፈቃድ ተሰጥቷል።', nativeNotificationsDenied: 'የማንቂያ ፈቃድ አልተሰጠም። በስልኩ ቅንብሮች ውስጥ ማንቂያዎችን ያንቁ።', nativeNotificationsPrompt: 'ማንቂያዎች ገና አልተነቁም።', nativeNotificationsUnsupported: 'በዚህ ብራውዘር ውስጥ የሚሰራ ቀጥተኛ የስልክ ማንቂያ የለም።', nativeNotificationsCount: '{{count}} ማንቂያዎች በስልኩ ላይ ተዘጋጅተዋል።', nativeNotificationsSavedScheduled: 'ንብረቱ ተቀምጧል፤ የስልክ ማንቂያዎች ተዘጋጅተዋል።', nativeNotificationsSavedPermissionNeeded: 'ንብረቱ ተቀምጧል። ማንቂያዎችን ለማግኘት የማሳወቂያ ፈቃድ ይስጡ።', nativeNotificationsLimit: '{{count}} ተጨማሪ ማንቂያዎች በመሣሪያው የማንቂያ ገደብ ምክንያት አልተዘጋጁም። አስታዋሽን በኋላ እንደገና ይክፈቱ።', nativeNotificationsApproximate: 'በAndroid ላይ የባትሪ ቁጠባ ወይም የስርዓት አስተዳደር ማንቂያውን በጥቂት ሊያዘገይ ይችላል።',
     enableBadge: 'የመተግበሪያ ባጅ ፍቀድ', badgeBody: 'ባጅ በሚደግፉ የተጫኑ መተግበሪያዎች ላይ ቁጥር ያሳያል። የስልክ ቀን መቁጠሪያ ማንቂያዎችን አይተካም።', install: 'ወደ መነሻ ማያ ገጽ ጫን',
     saved: 'ተቀምጧል', deleted: 'ተሰርዟል', backupDone: 'መጠባበቂያው ወርዷል', backupRestored: 'መጠባበቂያው ተመልሷል', calendarDownloaded: 'የቀን መቁጠሪያ ፋይሉ ወርዷል', permissionGranted: 'ፈቃድ ተሰጥቷል', permissionDenied: 'ፈቃድ አልተሰጠም',
     nameRequired: 'የነገሩን ስም ያስገቡ።', dateRequired: 'ትክክለኛ የወደፊት ቀን ይምረጡ።', noFutureItems: 'ወደፊት የሚያልቅ ንብረት የለም።', selectAtLeastOne: 'ቢያንስ አንድ ነገር ይምረጡ።', selectReminder: 'ቢያንስ አንድ የማስታወሻ ጊዜ ይምረጡ።',
@@ -99,7 +99,7 @@ const STRINGS = {
     chooseItems: 'Step 1 · Choose items', downloadStep: 'Step 2 · Open or download', finishStep: 'Step 3 · Import', selectAll: 'Select all', selectedItems: 'Selected items', reminderTimes: 'Reminder times', continue: 'Continue', downloadICS: 'Download calendar file',
     calendarPrivacy: 'This file is generated locally on your device. Your item details are not uploaded to a server.', calendarReminderScope: 'Each item uses its own saved reminder times. Calendar alarms are generated from those settings.',
     sendToCalendar: 'Send to Calendar', downloadFallback: 'Download the file', calendarShareHint: 'Choose a calendar app, then confirm adding the events.', calendarActionHint: 'If this browser supports calendar-file sharing, it opens the device share panel. Otherwise, Astawash downloads the .ics file for manual import.',
-    calendarShareSent: 'The calendar file was handed to your device.', calendarShareCancelled: 'Sharing was cancelled. You can try again.', calendarShareUnavailable: 'Astawash could not share the calendar file. Use the download button below.', calendarDownloadFallbackNotice: 'This browser cannot share calendar files directly. The .ics file has been downloaded; open it from Files or Downloads to import it into Calendar.', calendarShareErrorManual: 'The sharing attempt did not work. Use the download button below to continue.', calendarShareErrorNative: 'Could not open the share panel. Please try again.', calendarActionHintNative: 'Choose your calendar app from the share panel, then confirm adding the events.',
+    calendarShareSent: 'The calendar file was handed to your device.', calendarShareCancelled: 'Sharing was cancelled. You can try again.', calendarShareUnavailable: 'Astawash could not share the calendar file. Use the download button below.', calendarDownloadFallbackNotice: 'This browser cannot share calendar files directly. The .ics file has been downloaded; open it from Files or Downloads to import it into Calendar.', calendarShareErrorManual: 'The sharing attempt did not work. Use the download button below to continue.', calendarShareErrorNative: 'Could not open the calendar app or the share panel. Please try again.', calendarActionHintNative: 'Opens your calendar app with the .ics file. If no calendar app is found, the share panel appears instead.',
     calendarShareDoneBody: 'Choose Calendar if it appears in the share options, then confirm Add/Save. If Calendar is not listed, save the .ics file to Files and open it from there. Astawash cannot verify that the events were imported.', calendarDownloadDoneBody: 'The .ics file was downloaded. Open it from Downloads or Files and choose Calendar or Import.',
     readyFile: 'Your calendar file is ready', readyFileBody: 'Tap Send to Calendar. Browsers that support calendar-file sharing open the device share panel; other browsers download the .ics file for manual import.',
     android: 'Android', iphone: 'iPhone', androidInstruction: 'Open the downloaded .ics file from Files or Downloads, choose a Calendar app, then confirm Import/Add.',
@@ -109,7 +109,7 @@ const STRINGS = {
     settingsTitle: 'Settings', language: 'Language', defaultCalendar: 'Default calendar', darkMode: 'Dark appearance', defaultReminders: 'Default reminder times',
     backupTitle: 'Backup', backupBody: 'Download a copy of your item list before moving to a new phone.', exportBackup: 'Download backup', importBackup: 'Restore backup',
     privacyTitle: 'Privacy', privacyBody: 'Astawash does not require an account. Your records stay inside Astawash on this device.', reminderTitle: 'How reminders work', reminderBody: 'In the installed mobile app, Astawash schedules reminders directly on the phone. No calendar app or internet connection is needed.',
-    nativeNotificationsTitle: 'Device notifications', nativeNotificationsBodyNative: 'Astawash schedules each saved reminder directly on this phone. You do not need a calendar app.', nativeNotificationsBodyWeb: 'Direct device notifications are available in the installed Android app. In this browser, use calendar export for scheduled alerts.', nativeNotificationsEnable: 'Enable device reminders', nativeNotificationsUpdate: 'Refresh scheduled reminders', nativeNotificationsGranted: 'Notification permission is enabled.', nativeNotificationsDenied: 'Notification permission is off. Enable notifications for Astawash in your device settings.', nativeNotificationsPrompt: 'Notifications have not been enabled yet.', nativeNotificationsUnsupported: 'Direct device notifications are not available in this browser.', nativeNotificationsCount: '{{count}} reminders scheduled on this device.', nativeNotificationsSavedScheduled: 'Saved. Your phone reminders are now scheduled.', nativeNotificationsSavedPermissionNeeded: 'Item saved. Allow Astawash notifications to receive its reminders.', nativeNotificationsLimit: '{{count}} additional reminders could not be queued within the device notification limit. Reopen Astawash later to refresh the schedule.', nativeNotificationsApproximate: 'On Android, battery optimisation and system power management can delay a notification slightly.', nativeTestButton: 'Send test notification (10 seconds)', nativeTestScheduled: 'Test notification scheduled for 10 seconds from now. Close the app or lock the screen to check it.', nativeTestFailed: 'Could not schedule the test notification.',
+    nativeNotificationsTitle: 'Device notifications', nativeNotificationsBodyNative: 'Astawash schedules each saved reminder directly on this phone. You do not need a calendar app.', nativeNotificationsBodyWeb: 'Direct device notifications are available in the installed Android app. In this browser, use calendar export for scheduled alerts.', nativeNotificationsEnable: 'Enable device reminders', nativeNotificationsUpdate: 'Refresh scheduled reminders', nativeNotificationsGranted: 'Notification permission is enabled.', nativeNotificationsDenied: 'Notification permission is off. Enable notifications for Astawash in your device settings.', nativeNotificationsPrompt: 'Notifications have not been enabled yet.', nativeNotificationsUnsupported: 'Direct device notifications are not available in this browser.', nativeNotificationsCount: '{{count}} reminders scheduled on this device.', nativeNotificationsSavedScheduled: 'Saved. Your phone reminders are now scheduled.', nativeNotificationsSavedPermissionNeeded: 'Item saved. Allow Astawash notifications to receive its reminders.', nativeNotificationsLimit: '{{count}} additional reminders could not be queued within the device notification limit. Reopen Astawash later to refresh the schedule.', nativeNotificationsApproximate: 'On Android, battery optimisation and system power management can delay a notification slightly.',
     enableBadge: 'Allow app badge', badgeBody: 'Shows a count on installed apps on supported devices. It does not replace phone-calendar alarms.', install: 'Install on home screen',
     saved: 'Saved', deleted: 'Deleted', backupDone: 'Backup downloaded', backupRestored: 'Backup restored', calendarDownloaded: 'Calendar file downloaded', permissionGranted: 'Permission granted', permissionDenied: 'Permission was not granted',
     nameRequired: 'Please enter an item name.', dateRequired: 'Choose a valid date in the future.', noFutureItems: 'There are no future expiry dates to export.', selectAtLeastOne: 'Select at least one item.', selectReminder: 'Choose at least one reminder time.',
@@ -628,7 +628,7 @@ function renderNativeNotificationsCard() {
   const limitText = status.omitted > 0 ? `<p class="field-hint">${escapeHtml(t('nativeNotificationsLimit', { count: status.omitted }))}</p>` : '';
   const approximateText = status.platform === 'android' ? `<p class="field-hint">${escapeHtml(t('nativeNotificationsApproximate'))}</p>` : '';
   const errorText = status.error ? `<p class="field-hint">${escapeHtml(status.error)}</p>` : '';
-  return `<section class="settings-card"><h2>${escapeHtml(t('nativeNotificationsTitle'))}</h2><p>${escapeHtml(t('nativeNotificationsBodyNative'))}</p><div class="setting-line"><div class="setting-copy"><strong>${escapeHtml(statusText)}</strong><span>${escapeHtml(status.platform === 'ios' ? 'iOS' : 'Android')}</span></div></div>${countText}${limitText}${approximateText}${errorText}<button class="primary-button full" type="button" data-action="native-notifications-enable">${escapeHtml(buttonLabel)}</button><button class="secondary-button full native-test-button" type="button" data-action="native-notifications-test">${escapeHtml(t('nativeTestButton'))}</button></section>`;
+  return `<section class="settings-card"><h2>${escapeHtml(t('nativeNotificationsTitle'))}</h2><p>${escapeHtml(t('nativeNotificationsBodyNative'))}</p><div class="setting-line"><div class="setting-copy"><strong>${escapeHtml(statusText)}</strong><span>${escapeHtml(status.platform === 'ios' ? 'iOS' : 'Android')}</span></div></div>${countText}${limitText}${approximateText}${errorText}<button class="primary-button full" type="button" data-action="native-notifications-enable">${escapeHtml(buttonLabel)}</button></section>`;
 }
 
 function renderSettings() {
@@ -764,11 +764,13 @@ function renderCalendar() {
     const downloadButton = nativeShare ? '' : `<button class="secondary-button" type="button" data-action="calendar-download" ${!selected.length ? 'disabled' : ''}>↓ ${escapeHtml(t('downloadFallback'))}</button>`;
     content = `<h2>${escapeHtml(t('downloadStep'))}</h2><p>${escapeHtml(t('readyFileBody'))}</p><div class="summary-grid"><div class="summary-tile"><strong>${selected.length}</strong><span>${escapeHtml(t('selectedItems'))}</span></div><div class="summary-tile"><strong>${counts.events}</strong><span>${escapeHtml(t('events'))}</span></div><div class="summary-tile"><strong>${counts.alarms}</strong><span>${escapeHtml(t('alarms'))}</span></div><div class="summary-tile"><strong>${counts.configuredItems}</strong><span>${escapeHtml(t('itemsWithAlarms'))}</span></div></div><div class="section-row"><h2>${escapeHtml(t('savedSchedules'))}</h2></div><div class="calendar-schedule-list">${scheduleRows}</div>${noAlarmNote}<p class="field-hint">${escapeHtml(t('calendarPrivacy'))}</p><p class="field-hint">${escapeHtml(actionHint)}</p>${shareErrorNotice}<div class="form-actions"><button class="ghost-button" type="button" data-action="calendar-back">← ${escapeHtml(t('back'))}</button><div class="form-action-right calendar-actions">${downloadButton}<button class="primary-button" type="button" data-action="calendar-open" ${!selected.length ? 'disabled' : ''}>▣ ${escapeHtml(t('sendToCalendar'))}</button></div></div>`;
   } else {
+    const opened = state.calendarDelivery === 'opened';
     const shared = state.calendarDelivery === 'shared';
-    const resultBody = shared ? t('calendarShareDoneBody') : t('calendarDownloadDoneBody');
-    const androidHelp = shared ? t('androidShareInstruction') : t('androidInstruction');
-    const iphoneHelp = shared ? t('iphoneShareInstruction') : t('iphoneInstruction');
-    content = `<div class="success-mark">✓</div><h2 style="text-align:center">${escapeHtml(t('readyFile'))}</h2><p style="text-align:center">${escapeHtml(resultBody)}</p><div class="instruction-block"><div class="instruction"><span class="instruction-number">A</span><p><strong>${escapeHtml(t('android'))}</strong><br>${escapeHtml(androidHelp)}</p></div><div class="instruction"><span class="instruction-number">i</span><p><strong>${escapeHtml(t('iphone'))}</strong><br>${escapeHtml(iphoneHelp)}</p></div></div><p class="field-hint" style="margin-top:14px">${escapeHtml(t('finishNote'))}</p><button class="primary-button full" type="button" data-action="home">${escapeHtml(t('homeAgain'))}</button>`;
+    const resultBody = opened ? t('calendarOpenedDoneBody') : shared ? t('calendarShareDoneBody') : t('calendarDownloadDoneBody');
+    const instructions = opened
+      ? `<div class="instruction-block"><div class="instruction"><span class="instruction-number">✓</span><p><strong>${escapeHtml(t('android'))}</strong><br>${escapeHtml(t('androidOpenInstruction'))}</p></div></div>`
+      : `<div class="instruction-block"><div class="instruction"><span class="instruction-number">A</span><p><strong>${escapeHtml(t('android'))}</strong><br>${escapeHtml(shared ? t('androidShareInstruction') : t('androidInstruction'))}</p></div><div class="instruction"><span class="instruction-number">i</span><p><strong>${escapeHtml(t('iphone'))}</strong><br>${escapeHtml(shared ? t('iphoneShareInstruction') : t('iphoneInstruction'))}</p></div></div>`;
+    content = `<div class="success-mark">✓</div><h2 style="text-align:center">${escapeHtml(t('readyFile'))}</h2><p style="text-align:center">${escapeHtml(resultBody)}</p>${instructions}<p class="field-hint" style="margin-top:14px">${escapeHtml(t('finishNote'))}</p><button class="primary-button full" type="button" data-action="home">${escapeHtml(t('homeAgain'))}</button>`;
   }
   document.getElementById('main-view').innerHTML = `<div class="page-heading"><div><h1>${escapeHtml(t('calendarTitle'))}</h1></div><button class="ghost-button small" type="button" data-action="back">← ${escapeHtml(t('back'))}</button></div><section class="wizard-card">${steps}${content}</section>`;
 }
@@ -1061,24 +1063,30 @@ async function openCalendarFile() {
     return;
   }
 
-  // In the installed Android app, open the system share panel with the .ics
-  // file attached so the user can hand it directly to a calendar app.
+  // In the installed app, hand the .ics file straight to the calendar app.
+  // On Android the native bridge opens it with ACTION_VIEW (text/calendar),
+  // which opens the default calendar app directly or lists calendar apps that
+  // can import it. If none can, the bridge falls back to the share panel.
   const nativeShare = nativeShareBridge();
   if (nativeShare) {
     try {
-      await nativeShare.shareFile({
+      const openCalendar = typeof nativeShare.openCalendarFile === 'function'
+        ? nativeShare.openCalendarFile
+        : nativeShare.shareFile;
+      const result = await openCalendar({
         filename: payload.filename,
         content: payload.content,
         title: t('calendarTitle'),
         dialogTitle: t('sendToCalendar')
       });
+      const opened = Boolean(result?.opened);
       try {
-        await recordCalendarExport(payload.selected, payload.sequence, 'share');
+        await recordCalendarExport(payload.selected, payload.sequence, opened ? 'opened' : 'share');
       } catch (error) {
-        console.warn('The calendar was shared, but its export status could not be saved:', error);
+        console.warn('The calendar was opened, but its export status could not be saved:', error);
       }
-      await showCalendarExportComplete('shared');
-      showToast(t('calendarShareSent'));
+      await showCalendarExportComplete(opened ? 'opened' : 'shared');
+      showToast(t(opened ? 'calendarOpened' : 'calendarShareSent'));
       return;
     } catch (error) {
       if (error && error.name === 'AbortError') {
@@ -1226,34 +1234,21 @@ async function enableNativeReminders() {
   }
 }
 
-// TEMPORARY: schedules a test notification 10 seconds from now so device alerts
-// can be verified without waiting for a real reminder date. Remove on request.
-async function sendTestNotification() {
+// On first launch, ask for notification permission automatically. When the
+// user taps Allow, initialize() schedules every saved reminder right away.
+async function requestNotificationPermissionOnLaunch() {
   const bridge = window.AstawashNativeNotifications;
-  if (!bridge || typeof bridge.isNative !== 'function' || !bridge.isNative() || typeof bridge.scheduleTestNotification !== 'function') {
-    showToast(t('nativeNotificationsUnsupported'));
-    return;
-  }
+  if (!bridge || typeof bridge.isNative !== 'function' || !bridge.isNative()) return;
+  const status = state.nativeNotificationStatus || {};
+  if (status.granted) return;
+  // Only prompt while the permission is still undecided. If the user already
+  // denied it, the Settings button and item-save flow remain the way to retry.
+  if (status.permission !== 'prompt') return;
   try {
-    let permission = await bridge.checkPermissions();
-    if (!permission.granted) permission = await bridge.requestPermissions();
+    const permission = await bridge.requestPermissions();
     state.nativeNotificationStatus = { ...state.nativeNotificationStatus, ...permission, checked: true };
-    if (!permission.granted) {
-      showToast(t('nativeNotificationsDenied'));
-      if (state.route === 'settings') renderSettings();
-      return;
-    }
-    const english = state.settings.language === 'en';
-    await bridge.scheduleTestNotification({
-      title: english ? 'Astawash test reminder' : 'የአስታዋሽ የሙከራ ማስታወሻ',
-      body: english ? 'Test notification works. Your expiry reminders will look like this.' : 'የሙከራ ማሳወቂያው ይሰራል። የእርስዎ የማለቂያ ማስታወሻዎች እንደዚህ ይመስላሉ።',
-      delaySeconds: 10
-    });
-    showToast(t('nativeTestScheduled'));
-    if (state.route === 'settings') renderSettings();
   } catch (error) {
-    console.error('Astawash test notification failed:', error);
-    showToast(error?.message || t('nativeTestFailed'));
+    console.warn('Could not request notification permission on launch:', error);
   }
 }
 
@@ -1264,8 +1259,6 @@ async function registerNativeNotificationActionListener() {
     await bridge.addActionListener((action) => {
       const notification = action?.notification || action || {};
       const extra = notification.extra || notification.data || {};
-      // TEMPORARY: tapping the test notification should not change the screen.
-      if (extra.test) return;
       const item = state.items.find((entry) => entry.id === extra.itemId);
       if (item) { state.detailId = item.id; navigate('detail'); }
       else navigate('alerts');
@@ -1641,7 +1634,6 @@ function handleAction(action, element) {
     case 'backup-import': document.getElementById('backup-file-input').click(); break;
     case 'install': installApp(); break;
     case 'native-notifications-enable': enableNativeReminders(); break;
-    case 'native-notifications-test': sendTestNotification(); break;
     case 'install-help': navigate('install-help'); break;
     default: break;
   }
@@ -1815,6 +1807,7 @@ async function initialize() {
   await registerServiceWorker();
   await refreshNativeNotificationStatus();
   await registerNativeNotificationActionListener();
+  await requestNotificationPermissionOnLaunch();
   if (state.nativeNotificationStatus.granted) await rescheduleNativeReminders();
   render();
 }

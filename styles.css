@@ -210,7 +210,6 @@ a { color: inherit; }
 .setting-copy span { margin-top: 3px; color: var(--muted); font-size: 10px; line-height: 1.5; }
 .inline-select { max-width: 175px; min-height: 38px; padding: 7px 10px; border: 1px solid var(--border); border-radius: 10px; color: var(--text); background: var(--bg); font-size: 11px; }
 .settings-actions { display: flex; flex-wrap: wrap; gap: 9px; }
-.native-test-button { margin-top: 9px; }
 .switch { position: relative; width: 48px; height: 28px; flex: 0 0 48px; }
 .switch input { position: absolute; opacity: 0; }
 .switch span { position: absolute; inset: 0; border-radius: 99px; background: var(--surface-3); cursor: pointer; transition: .15s; }
