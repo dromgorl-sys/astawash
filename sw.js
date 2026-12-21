@@ -1,5 +1,5 @@
 /* Astawash offline app shell. No network APIs, analytics, or remote dependencies. */
-const CACHE_NAME = 'astawash-shell-v10';
+const CACHE_NAME = 'astawash-shell-v11';
 const APP_SHELL = [
   './',
   './index.html',

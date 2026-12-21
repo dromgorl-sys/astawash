@@ -55,7 +55,7 @@ Everything is converted through the Julian Day Number (`gregorianToJdn`, `jdnToE
 - Stable `UID`s and an increasing `SEQUENCE`, so calendar apps can recognise updated events
 - Yearly items export three future occurrences
 - Text is escaped and lines are folded to 75 octets (RFC 5545)
-- Delivery: Web Share with the `.ics` file when the browser confirms support, otherwise a normal download
+- Delivery: in the installed Android app the `.ics` opens the calendar app directly (falling back to the share panel); in browsers, Web Share with the `.ics` file when the browser confirms support, otherwise a normal download
 
 ## Offline
 

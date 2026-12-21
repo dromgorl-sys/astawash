@@ -5,16 +5,16 @@
 # አስታዋሽ · Astawash
 
 **A private, offline-first tracker for everything that expires.**
-Passports, IDs, medicine, food, subscriptions, warranties and vehicle papers, with Ethiopian calendar dates and device-local reminders in the optional Android app.
 
-**ፓስፖርት፣ መታወቂያ፣ መድኃኒት፣ ምግብ፣ ዋስትና እና የመኪና ሰነዶች ከማለቃቸው በፊት ይወቁ። መረጃዎ ከስልክዎ አይወጣም።**
+Passports, IDs, medicine, food, subscriptions, warranties and vehicle papers, with Ethiopian calendar dates and reminders on your phone.
 
-[CI workflow](.github/workflows/ci.yml) · [Android APK workflow](.github/workflows/android-apk.yml)
+**Live app:** [dromgorl-sys.github.io/astawash](https://dromgorl-sys.github.io/astawash/) · **Android APK:** [Download the latest build](https://github.com/dromgorl-sys/astawash/releases/download/android-latest/Astawash-Android.apk)
+
+[Report a bug](https://github.com/dromgorl-sys/astawash/issues/new/choose) · [Contribute](CONTRIBUTING.md) · [Architecture](docs/ARCHITECTURE.md)
+
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
 ![PWA](https://img.shields.io/badge/PWA-installable-0E3566)
 ![No tracking](https://img.shields.io/badge/tracking-none-1B6E38)
-
-**Live app:** `https://<your-github-username>.github.io/astawash/` (available after enabling GitHub Pages) · [Report a bug](../../issues/new/choose) · [Contribute](CONTRIBUTING.md)
 
 </div>
 
@@ -25,97 +25,73 @@ Passports, IDs, medicine, food, subscriptions, warranties and vehicle papers, wi
   <img src="docs/screenshots/11-home-dark.png" width="200" alt="Dark mode">
 </p>
 
-## 📥 Download for Android
+## Install
 
-[**Download the latest Astawash APK**](https://github.com/dromgorl-sys/astawash/releases/download/android-latest/Astawash-Android.apk) — open this link on your Android phone, download the file, and allow installation when Android asks.
+### Android
 
-- Browse all builds on [GitHub Releases](https://github.com/dromgorl-sys/astawash/releases).
-- The APK is a release-signed build for **Android 7.0 and newer**. Future builds are signed with the same permanent key and update the app in place without losing your data.
-- Release signing is set up; see [docs/ANDROID_RELEASE.md](docs/ANDROID_RELEASE.md) for how the key is managed.
+1. Open the [APK download link](https://github.com/dromgorl-sys/astawash/releases/download/android-latest/Astawash-Android.apk) on your Android phone (Android 7.0 or newer).
+2. Download and install it, allowing installation from your browser when Android asks.
+3. On first launch, allow notifications. Astawash then schedules your saved reminders automatically.
 
-## Why this exists
+Every push to `main` publishes a new signed APK to the same link, and it updates the installed app in place without losing data. See all builds on [GitHub Releases](https://github.com/dromgorl-sys/astawash/releases). Signing details are in [docs/ANDROID_RELEASE.md](docs/ANDROID_RELEASE.md).
 
-Documents and medicines expire quietly, and renewing a passport or residence permit often takes weeks. Astawash keeps everything in one place, warns you early, and does it **without an account, a server or tracking**. It is built Amharic-first, with the Ethiopian calendar (including Pagume and leap years) next to the Gregorian date.
+### iPhone
 
-## Features
+1. Open [dromgorl-sys.github.io/astawash](https://dromgorl-sys.github.io/astawash/) in Safari.
+2. Tap **Share → Add to Home Screen**.
+3. To get reminders, use the calendar export: **Reminders → calendar wizard → Send to Calendar**, then confirm the import in Calendar.
 
-- 🇪🇹 **Amharic and English** interface, switchable any time
-- 📅 **Ethiopian and Gregorian dates**, with automatic conversion
-- 🗂️ Categories: documents, food and medicine, subscriptions and warranties, vehicle, other
-- ⏰ **Reminders per item** (for example a passport at 30/14/7/1 days, milk at 7 days only)
-- 🔔 **Native local notifications** in the Capacitor Android app: reminders are scheduled on the phone without a calendar account, server, or push-notification service
-- 📲 **Calendar export (`.ics`)** in the browser PWA: optional calendar integration with per-item alarm intervals
-- 🔔 In-app attention banner and icon badge for expired and soon-to-expire items
-- 🔁 Yearly repeat for renewals
-- 📷 Optional photos of documents, resized and stored only on your device
-- 💾 Backup and restore as a JSON file
-- 🌙 Light and dark mode
-- 📴 Works offline and installs to the home screen (PWA)
-- 🔒 **Private by design**: no account, no analytics, no remote fonts or scripts, nothing uploaded
+The iPhone version is the installable web app (PWA). It works offline after the first visit, but the native notification scheduler is Android-only.
 
-## Try it
+### Web or desktop
 
-**On your phone:** open the live app link above, then
-- **Android (Chrome):** ⋮ menu → *Install app* / *Add to Home screen*
-- **iPhone (Safari):** Share → *Add to Home Screen*
-
-**On your computer:**
+Open the live app, or run it locally:
 
 ```bash
-git clone https://github.com/<your-github-username>/astawash.git
+git clone https://github.com/dromgorl-sys/astawash.git
 cd astawash
 python3 -m http.server 8080      # Windows: py -m http.server 8080
 ```
 
-Then open <http://localhost:8080>. (Do not open `index.html` by double-clicking. Offline mode and installing need `http://localhost` or `https://`.)
+Open <http://localhost:8080>. Do not open `index.html` by double-clicking; offline mode and installation need `http://localhost` or `https://`.
 
-The browser PWA is plain HTML, CSS and JavaScript. The optional Capacitor Android app adds an open-source native notification bridge and a small build step. For full Android notifications, users install the APK from **GitHub → Releases** (or use the direct download link above); installing the PWA from Chrome provides the browser version but not native local notifications.
+## Features
+
+- **Amharic and English** interface, switchable at any time
+- **Ethiopian and Gregorian dates**, with automatic conversion
+- Categories: documents, food and medicine, subscriptions and warranties, vehicle, other
+- **Reminders per item** (for example a passport at 30/14/7/1 days, milk at 7 days only)
+- **Native local notifications** in the Android app — no calendar account, server or push service
+- **Calendar export (`.ics`)** on the web and iPhone, with per-item alarm intervals
+- **Direct calendar opening** on Android: Send to Calendar opens your calendar app with the events
+- In-app attention banner and icon badge for expired and soon-to-expire items
+- Yearly repeat for renewals
+- Optional photos of documents, resized and stored only on your device
+- Backup and restore as a JSON file
+- Light and dark mode
+- Works offline and installs to the home screen (PWA)
+- **Private by design:** no account, no analytics, no remote fonts or scripts, nothing uploaded
 
 ## How reminders work
 
-Astawash has two delivery modes that share the same item-level reminder settings:
+- **Android app:** reminders are scheduled directly on the phone with `@capacitor/local-notifications` at 09:00 local time for each selected interval (30/14/7/1 days) and up to three future yearly occurrences. Saving, editing, deleting, restoring a backup, changing the language or reopening the app refreshes the schedule. Tapping a notification opens the matching item. Reminders use inexact alarms so the app does not need the special Alarms & reminders permission; battery optimisation and Do Not Disturb can delay or silence them.
+- **Browser and iPhone (PWA):** browsers cannot reliably schedule notifications while the site is closed, so reminders use the `.ics` export. The events contain the selected alarm intervals and can be imported into any calendar app.
 
-- **Browser PWA:** the browser cannot reliably schedule notifications while the site is closed. Use the local `.ics` export to add expiry events and alarms to a calendar app.
-- **Capacitor Android app:** the app schedules local notifications directly on the device with `@capacitor/local-notifications`. No calendar app, account, internet connection, server, or paid push-notification service is required for reminders after they have been scheduled.
-
-When the user enables device reminders, Astawash requests notification permission once. Android notifications use the original Astawash chime, subject to the device’s notification-channel and sound settings. It then schedules the selected 30/14/7/1-day intervals at 09:00 local time for each item and up to three future yearly occurrences. Saving, editing, deleting, restoring a backup, changing the app language, and reopening the app refresh the pending schedule. Tapping a notification opens the matching item in Astawash.
-
-Android reminders are deliberately scheduled as **inexact** alarms so the app does not request the special Alarms & reminders permission. Battery optimisation or system power management can delay delivery. Notification delivery also depends on the user's OS notification settings and Focus/Do Not Disturb settings.
-
-The Android app never asks for calendar permission for its own reminders. Calendar export remains an optional separate feature. See [docs/TECHNICAL_NOTES.md](docs/TECHNICAL_NOTES.md) for implementation details.
+See [docs/TECHNICAL_NOTES.md](docs/TECHNICAL_NOTES.md) for implementation details.
 
 ## Privacy
 
-Everything lives in local storage on your device. The browser PWA and Android app use separate local-storage containers, so export a JSON backup from the PWA and restore it in the Android app when moving records. The native notification plugin stores scheduled notifications on-device. Calendar and backup files are generated locally. If you import the `.ics` into an account calendar (Google, iCloud…), that provider syncs it under its own rules. Back up regularly, because clearing browser data removes your records.
-
-## Project structure
-
-```text
-index.html              app shell
-app.js                  all application logic (no framework)
-styles.css              all styles (light and dark themes)
-sw.js                   service worker (offline cache)
-manifest.webmanifest    install metadata
-icons/                  app icons
-native/                 Capacitor local-notification bridge
-assets/                 original notification chime
-www/                    generated mobile web build (ignored by Git)
-android/                generated Android project (create locally)
-tests/                  date, calendar and notification-plan tests
-scripts/                build, resource-sync and shell checks
-docs/                   architecture, technical notes, screenshots, original designs
-```
+Everything is stored locally on your device. The browser PWA and Android app use separate storage, so use **Export backup** in one and **Import backup** in the other to move records. Calendar and backup files are generated locally. Back up regularly, because clearing browser or app data removes your records.
 
 ## Development
 
 Requires Node.js 22+ for the Capacitor 8 mobile toolchain. The core PWA tests use only Node's built-in modules.
 
 ```bash
-npm test            # Ethiopian/Gregorian conversion and .ics generation
+npm test            # date conversion, calendar export and reminder-plan tests
 npm run check       # every file the offline cache and manifest need exists
-npm run verify      # tests + PWA shell check
+npm run verify      # tests + shell check
 
-# Install dependencies and build the Capacitor web assets
 npm install
 npm run build:mobile
 
@@ -127,40 +103,28 @@ npm run android:debug
 npm run cap:open:android
 ```
 
-Architecture overview: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+## Project structure
 
-## Roadmap and ideas
-
-Good places to help (see [CONTRIBUTING.md](CONTRIBUTING.md)):
-
-- [ ] Self-host Noto Sans Ethiopic so Amharic looks identical on every device
-- [ ] "Add this one to Google Calendar" quick link per item
-- [ ] Optional Google Calendar sync (opt-in, clearly labelled as leaving the device)
-- [ ] More languages: Tigrinya, Afaan Oromo
-- [ ] Encrypted backup file
-- [x] Capacitor Android foundation and device-local notification scheduling (the Android project is generated locally or by GitHub Actions)
-- [ ] Automated browser tests (Playwright)
+```text
+index.html              app shell
+app.js                  all application logic (no framework)
+styles.css              styles (light and dark themes)
+sw.js                   service worker (offline cache)
+manifest.webmanifest    install metadata
+icons/                  app icons
+native/                 Capacitor notification and file-sharing bridge
+assets/                 notification chime
+www/                    generated mobile web build (ignored by Git)
+android/                generated Android project (ignored by Git)
+tests/                  date, calendar and notification-plan tests
+scripts/                build, resource-sync and shell checks
+docs/                   architecture, technical notes, release guide, screenshots
+```
 
 ## Contributing
 
-Contributions are welcome, from fixing an Amharic phrase to building a feature. Read [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md).
+Contributions are welcome — from fixing an Amharic phrase to building a feature. Read [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md). Pull requests to `main` need approval and a passing Android build check.
 
 ## Credits
 
-UI designed with Google Stitch (original screens in [docs/design-reference](docs/design-reference/)). Icons and code by the project contributors. Licensed under the [MIT License](LICENSE).
-
-
-## Android APK distribution through GitHub
-
-Astawash is intended to be distributed from GitHub, not through Google Play. The `Build Android APK` GitHub Actions workflow creates a debug APK artifact on pushes to `main`/`master` for testing. The `Deploy Astawash PWA` workflow publishes the browser app to GitHub Pages; create a public repository and enable **Settings → Pages → Build and deployment → Source → GitHub Actions** once. For a public, updateable APK, create a permanent Android signing key once, add it as four GitHub Actions secrets, then push a version tag. Follow [docs/ANDROID_RELEASE.md](docs/ANDROID_RELEASE.md) for the full process.
-
-Users download the signed APK from GitHub Releases and install it on Android. Android may ask them to allow installation from the browser or file manager used to open the file. No Play Store developer account is required. Keep the signing key backed up and never commit it to the public repository.
-
-The iPhone experience remains the PWA installed from Safari's Add to Home Screen. The native local-notification APK in this repository is for Android distribution.
-
-
-## Android local reminders and direct APK download
-
-The Android application uses its own on-device local notifications. A calendar app is not required for expiry reminders; the `.ics` export is an optional calendar-copy feature. When a user saves an item with future reminder intervals, Astawash requests notification permission and schedules the selected reminders on that phone.
-
-The Android APK is published as a direct download on the public GitHub Releases page: https://github.com/dromgorl-sys/astawash/releases/tag/android-latest. Android users can open that page on their phone and tap the `.apk` asset directly without signing in, opening Actions, or extracting a ZIP.
+Icons and code by the Astawash contributors. Licensed under the [MIT License](LICENSE).

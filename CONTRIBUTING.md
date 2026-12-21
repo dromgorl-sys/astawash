@@ -19,7 +19,7 @@ Thank you for helping! You do not need to be an expert. Fixing one Amharic word 
 ## Run it locally
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/astawash.git
+git clone https://github.com/dromgorl-sys/astawash.git
 cd astawash
 python3 -m http.server 8080       # Windows: py -m http.server 8080
 npm run verify                    # tests + shell check

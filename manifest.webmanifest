@@ -2,7 +2,7 @@
   "id": "./",
   "name": "አስታዋሽ (Astawash) — Expiry tracker",
   "short_name": "Astawash",
-  "description": "Private, offline-first expiry tracking with phone-calendar reminders.",
+  "description": "Private, offline-first expiry tracking with reminders on your phone.",
   "lang": "am",
   "dir": "auto",
   "start_url": "./",
