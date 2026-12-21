@@ -1,4 +1,4 @@
-<div align="center">
+ <div align="center">
 
 <img src="icons/icon-192.png" width="96" alt="Astawash icon">
 
@@ -8,9 +8,9 @@
 
 Passports, IDs, medicine, food, subscriptions, warranties and vehicle papers, with Ethiopian calendar dates and reminders on your phone.
 
-**Live app:** [dromgorl-sys.github.io/astawash](https://dromgorl-sys.github.io/astawash/) · **Android APK:** [Download the latest release](https://github.com/dromgorl-sys/astawash/releases/latest/download/Astawash-Android.apk)
+**Live app:** [skaint.github.io/astawash](https://skaint.github.io/astawash/) · **Android APK:** [Download the latest release](https://github.com/skaint/astawash/releases/latest/download/Astawash-Android.apk)
 
-[Report a bug](https://github.com/dromgorl-sys/astawash/issues/new/choose) · [Contribute](CONTRIBUTING.md) · [Architecture](docs/ARCHITECTURE.md)
+[Report a bug](https://github.com/skaint/astawash/issues/new/choose) · [Contribute](CONTRIBUTING.md) · [Architecture](docs/ARCHITECTURE.md)
 
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
 ![PWA](https://img.shields.io/badge/PWA-installable-0E3566)
@@ -29,15 +29,15 @@ Passports, IDs, medicine, food, subscriptions, warranties and vehicle papers, wi
 
 ### Android
 
-1. Open the [APK download link](https://github.com/dromgorl-sys/astawash/releases/latest/download/Astawash-Android.apk) on your Android phone (Android 7.0 or newer).
+1. Open the [APK download link](https://github.com/skaint/astawash/releases/latest/download/Astawash-Android.apk) on your Android phone (Android 7.0 or newer).
 2. Download and install it, allowing installation from your browser when Android asks.
 3. On first launch, allow notifications. Astawash then schedules your saved reminders automatically.
 
-Each version tag (for example `v1.0.0`) publishes a signed APK to the same link, and it updates the installed app in place without losing data. See all builds on [GitHub Releases](https://github.com/dromgorl-sys/astawash/releases). Signing details are in [docs/ANDROID_RELEASE.md](docs/ANDROID_RELEASE.md).
+Each version tag (for example `v1.0.0`) publishes a signed APK to the same link, and it updates the installed app in place without losing data. See all builds on [GitHub Releases](https://github.com/skaint/astawash/releases). Signing details are in [docs/ANDROID_RELEASE.md](docs/ANDROID_RELEASE.md).
 
 ### iPhone
 
-1. Open [dromgorl-sys.github.io/astawash](https://dromgorl-sys.github.io/astawash/) in Safari.
+1. Open [skaint.github.io/astawash](https://skaint.github.io/astawash/) in Safari.
 2. Tap **Share → Add to Home Screen**.
 3. To get reminders, use the calendar export: **Reminders → calendar wizard → Send to Calendar**, then confirm the import in Calendar.
 
@@ -48,7 +48,7 @@ The iPhone version is the installable web app (PWA). It works offline after the 
 Open the live app, or run it locally:
 
 ```bash
-git clone https://github.com/dromgorl-sys/astawash.git
+git clone https://github.com/skaint/astawash.git
 cd astawash
 python3 -m http.server 8080      # Windows: py -m http.server 8080
 ```
