@@ -289,6 +289,12 @@ assert.deepEqual(inAppAlerts, ['expired-no-alarm', 'due-today-no-alarm', 'due7',
 vm.runInContext(`state.settings.language = 'en'; state.items = ${JSON.stringify([passport, milk, cookingOil, noAlarmItem, pastReminderItem])}; state.calendarSelectedIds = ['passport-item', 'milk-item', 'oil-item', 'no-alarm-item', 'past-reminder-item']; state.calendarStep = 1;`, context);
 api.renderAlerts();
 assert.match(mockMainView.innerHTML, /Passport/);
+assert.doesNotMatch(mockMainView.innerHTML, /data-action="open-calendar"/, 'The browser PWA must not offer calendar export');
+context.window.AstawashNativeNotifications = { isNative: () => true };
+api.renderAlerts();
+assert.match(mockMainView.innerHTML, /data-action="open-calendar"/, 'The installed Android app keeps its calendar option');
+context.window.AstawashNativeNotifications = undefined;
+api.renderAlerts();
 assert.match(mockMainView.innerHTML, /14 days before · 7 days before/);
 assert.match(mockMainView.innerHTML, /Milk/);
 assert.match(mockMainView.innerHTML, /No reminder times selected/);
