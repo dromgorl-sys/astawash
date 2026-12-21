@@ -4,13 +4,13 @@ Astawash builds and publishes its Android APK with GitHub Actions. The workflow 
 
 ## How builds are published
 
-- **Push to `main`:** builds a signed release APK and publishes it to the rolling [`android-latest`](https://github.com/dromgorl-sys/astawash/releases/tag/android-latest) release as `Astawash-Android.apk`. The asset is replaced on every build, so this link always points to the newest version:
+- **Push to `main`:** builds an APK and attaches it to the workflow run for testing. Nothing is released.
+- **Version tag (`v*`):** builds a signed APK and publishes a GitHub Release. The newest release is always at:
 
   ```
-  https://github.com/dromgorl-sys/astawash/releases/download/android-latest/Astawash-Android.apk
+  https://github.com/dromgorl-sys/astawash/releases/latest/download/Astawash-Android.apk
   ```
 
-- **Version tag (`v*`):** builds a signed release APK and publishes a versioned GitHub Release, for example `Astawash-Android-v1.0.0.apk`.
 - **Pull request:** runs the tests and builds an APK for verification only; nothing is published from pull requests. Fork pull requests do not receive repository secrets, so they build a debug APK.
 
 The signed APK uses the permanent Astawash release key with v1, v2 and v3 signatures, so new builds install as in-place updates without losing data. Each build gets an increasing Android `versionCode` based on the GitHub Actions run number.
@@ -29,8 +29,8 @@ The keystore file and passwords are never committed to this repository. Keep a s
 ### Creating a versioned release
 
 ```sh
-git tag v1.0.1
-git push origin v1.0.1
+git tag v1.0.0
+git push origin v1.0.0
 ```
 
 Use the same keystore for every release and increment the tag (`v1.0.1`, `v1.1.0`, and so on).
@@ -68,7 +68,7 @@ Use the same keystore for every release and increment the tag (`v1.0.1`, `v1.1.0
    On macOS, if `-w` is not supported, use `base64 astawash-release.p12 | tr -d '\n'`.
 
 3. In the repository, open **Settings → Secrets and variables → Actions → New repository secret** and add the four secrets listed above. Never paste the keystore or passwords into a commit, issue or chat.
-4. Push to `main` (or push a `v*` tag) to publish a signed build.
+4. Push a `v*` tag to publish a signed release.
 
 Without the secrets, the workflow still builds a debug-signed test APK. Debug keys are temporary, so a later build cannot update an installed debug APK in place.
 

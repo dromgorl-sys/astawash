@@ -8,7 +8,7 @@
 
 Passports, IDs, medicine, food, subscriptions, warranties and vehicle papers, with Ethiopian calendar dates and reminders on your phone.
 
-**Live app:** [dromgorl-sys.github.io/astawash](https://dromgorl-sys.github.io/astawash/) · **Android APK:** [Download the latest build](https://github.com/dromgorl-sys/astawash/releases/download/android-latest/Astawash-Android.apk)
+**Live app:** [dromgorl-sys.github.io/astawash](https://dromgorl-sys.github.io/astawash/) · **Android APK:** [Download the latest release](https://github.com/dromgorl-sys/astawash/releases/latest/download/Astawash-Android.apk)
 
 [Report a bug](https://github.com/dromgorl-sys/astawash/issues/new/choose) · [Contribute](CONTRIBUTING.md) · [Architecture](docs/ARCHITECTURE.md)
 
@@ -29,11 +29,11 @@ Passports, IDs, medicine, food, subscriptions, warranties and vehicle papers, wi
 
 ### Android
 
-1. Open the [APK download link](https://github.com/dromgorl-sys/astawash/releases/download/android-latest/Astawash-Android.apk) on your Android phone (Android 7.0 or newer).
+1. Open the [APK download link](https://github.com/dromgorl-sys/astawash/releases/latest/download/Astawash-Android.apk) on your Android phone (Android 7.0 or newer).
 2. Download and install it, allowing installation from your browser when Android asks.
 3. On first launch, allow notifications. Astawash then schedules your saved reminders automatically.
 
-Every push to `main` publishes a new signed APK to the same link, and it updates the installed app in place without losing data. See all builds on [GitHub Releases](https://github.com/dromgorl-sys/astawash/releases). Signing details are in [docs/ANDROID_RELEASE.md](docs/ANDROID_RELEASE.md).
+Each version tag (for example `v1.0.0`) publishes a signed APK to the same link, and it updates the installed app in place without losing data. See all builds on [GitHub Releases](https://github.com/dromgorl-sys/astawash/releases). Signing details are in [docs/ANDROID_RELEASE.md](docs/ANDROID_RELEASE.md).
 
 ### iPhone
 
