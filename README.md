@@ -25,6 +25,13 @@ Passports, IDs, medicine, food, subscriptions, warranties and vehicle papers, wi
   <img src="docs/screenshots/11-home-dark.png" width="200" alt="Dark mode">
 </p>
 
+## 📥 Download for Android
+
+[**Download the latest Astawash APK**](https://github.com/dromgorl-sys/astawash/releases/download/android-latest/Astawash-Android.apk) — open this link on your Android phone, download the file, and allow installation when Android asks.
+
+- Browse all builds on [GitHub Releases](https://github.com/dromgorl-sys/astawash/releases).
+- The current APK is a debug-signed test build. A newer debug build cannot update an installed copy in place (Android rejects the signature mismatch), so configure a permanent signing key before distributing updates — see [docs/ANDROID_RELEASE.md](docs/ANDROID_RELEASE.md).
+
 ## Why this exists
 
 Documents and medicines expire quietly, and renewing a passport or residence permit often takes weeks. Astawash keeps everything in one place, warns you early, and does it **without an account, a server or tracking**. It is built Amharic-first, with the Ethiopian calendar (including Pagume and leap years) next to the Gregorian date.
@@ -61,7 +68,7 @@ python3 -m http.server 8080      # Windows: py -m http.server 8080
 
 Then open <http://localhost:8080>. (Do not open `index.html` by double-clicking. Offline mode and installing need `http://localhost` or `https://`.)
 
-The browser PWA is plain HTML, CSS and JavaScript. The optional Capacitor Android app adds an open-source native notification bridge and a small build step. For full Android notifications, users install the APK from **GitHub → Releases**; installing the PWA from Chrome provides the browser version but not native local notifications.
+The browser PWA is plain HTML, CSS and JavaScript. The optional Capacitor Android app adds an open-source native notification bridge and a small build step. For full Android notifications, users install the APK from **GitHub → Releases** (or use the direct download link above); installing the PWA from Chrome provides the browser version but not native local notifications.
 
 ## How reminders work
 

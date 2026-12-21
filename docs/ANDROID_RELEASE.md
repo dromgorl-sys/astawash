@@ -2,6 +2,14 @@
 
 Astawash can build an Android APK on GitHub Actions. The workflow creates a debug APK for testing whenever you push to `main`/`master`, open a pull request, or run it manually. A version tag creates a **signed, updateable release APK** after you add a permanent signing key as GitHub Actions secrets.
 
+Every successful build on `main` is also published to the rolling `android-latest` GitHub Release as `Astawash-Android.apk`, giving a stable one-tap download link for Android phones:
+
+```
+https://github.com/dromgorl-sys/astawash/releases/download/android-latest/Astawash-Android.apk
+```
+
+The APK is signed with a temporary debug key, so install it for testing; configure a permanent signing key (below) before you want future builds to update it in place without uninstalling first.
+
 ## 1. Push the project
 
 Create a **public** GitHub repository named `astawash` (GitHub Free includes Pages for public repositories). Extract this ZIP, open a terminal in the extracted project folder, and run:

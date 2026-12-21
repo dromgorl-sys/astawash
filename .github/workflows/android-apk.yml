@@ -103,8 +103,8 @@ jobs:
             echo "path=release-output/Astawash-Android-${GITHUB_REF_NAME}.apk" >> "$GITHUB_OUTPUT"
             echo "kind=signed-release" >> "$GITHUB_OUTPUT"
           else
-            cp android/app/build/outputs/apk/debug/app-debug.apk "release-output/Astawash-Android-debug-${GITHUB_RUN_NUMBER}.apk"
-            echo "path=release-output/Astawash-Android-debug-${GITHUB_RUN_NUMBER}.apk" >> "$GITHUB_OUTPUT"
+            cp android/app/build/outputs/apk/debug/app-debug.apk "release-output/Astawash-Android.apk"
+            echo "path=release-output/Astawash-Android.apk" >> "$GITHUB_OUTPUT"
             echo "kind=debug-test-build" >> "$GITHUB_OUTPUT"
           fi
 
@@ -123,18 +123,31 @@ jobs:
           files: ${{ steps.apk.outputs.path }}
           generate_release_notes: true
 
+      - name: Remove stale APK assets from the rolling release
+        if: github.ref == 'refs/heads/main' && steps.signing.outputs.configured != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view android-latest --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' 2>/dev/null | while read -r asset; do
+            if [[ -n "$asset" && "$asset" != "Astawash-Android.apk" ]]; then
+              gh release delete-asset android-latest "$asset" --repo "$GITHUB_REPOSITORY" --yes
+            fi
+          done
+
       - name: Publish latest Android APK for one-tap download
         if: github.ref == 'refs/heads/main' && steps.signing.outputs.configured != 'true'
         uses: softprops/action-gh-release@v3
         with:
           tag_name: android-latest
-          name: Astawash Android APK (Latest Test Build)
+          name: Astawash for Android (latest build)
           body: |
             Direct Android APK download for Astawash.
 
+            **[Download Astawash-Android.apk](https://github.com/${{ github.repository }}/releases/download/android-latest/Astawash-Android.apk)**
+
             This is a debug-signed test build. It is suitable for initial installation and testing. A permanent release signing key should be configured before distributing updates, so future versions can update this installation without removing local data.
-          prerelease: true
-          make_latest: false
+          prerelease: false
+          make_latest: true
           overwrite_files: true
           fail_on_unmatched_files: true
           files: ${{ steps.apk.outputs.path }}
@@ -145,7 +158,13 @@ jobs:
           {
             echo '### APK built successfully'
             echo ''
-            echo 'This run produced a debug-signed APK for testing. It is not attached to a public GitHub Release because debug signing keys are not stable across hosted runners.'
+            echo 'This run produced a debug-signed APK for testing.'
             echo ''
-            echo 'For an updateable public APK, configure the four ASTAWASH_KEYSTORE_* repository secrets described in docs/ANDROID_RELEASE.md, then push a version tag such as v1.0.0.'
+            if [[ "$GITHUB_REF" == "refs/heads/main" ]]; then
+              echo "It was published to the \`android-latest\` GitHub Release: https://github.com/${GITHUB_REPOSITORY}/releases/download/android-latest/Astawash-Android.apk"
+            else
+              echo 'It is attached to this workflow run as a downloadable artifact only.'
+            fi
+            echo ''
+            echo 'Debug builds are signed with a temporary key, so a newer build cannot update an installed copy in place. For an updateable public APK, configure the four ASTAWASH_KEYSTORE_* repository secrets described in docs/ANDROID_RELEASE.md, then push a version tag such as v1.0.0.'
           } >> "$GITHUB_STEP_SUMMARY"
