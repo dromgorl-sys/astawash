@@ -4,6 +4,9 @@ import { Filesystem, Directory, Encoding } from '@capacitor/filesystem';
 import { Share } from '@capacitor/share';
 
 const CHANNEL_ID = 'astawash-reminders';
+// TEMPORARY test notification: kept out of the reminder sync so it survives
+// reschedules and can be removed together with the Settings test button.
+const TEST_NOTIFICATION_ID = 2147483000;
 let syncQueue = Promise.resolve();
 let channelReady = false;
 
@@ -75,8 +78,9 @@ function sync(notifications = []) {
     // pending set so edits, deletes, imports and repeated syncs cannot leave stale alarms.
     const pending = await LocalNotifications.getPending();
     const pendingIds = (pending?.notifications || [])
-      .map((entry) => ({ id: Number(entry.id) }))
-      .filter((entry) => Number.isInteger(entry.id));
+      .map((entry) => Number(entry.id))
+      .filter((id) => Number.isInteger(id) && id !== TEST_NOTIFICATION_ID)
+      .map((id) => ({ id }));
     if (pendingIds.length) await LocalNotifications.cancel({ notifications: pendingIds });
 
     const normalized = (notifications || []).map((notification) => ({
@@ -104,6 +108,29 @@ function sync(notifications = []) {
   };
   syncQueue = syncQueue.then(task, task);
   return syncQueue;
+}
+
+// TEMPORARY: schedule a single test notification a few seconds from now using
+// the same channel, sound and wake behaviour as real expiry reminders.
+async function scheduleTestNotification({ title = 'Astawash test reminder', body = 'Test notification', delaySeconds = 10 } = {}) {
+  if (!isNative()) throw new Error('Test notifications are only available in the installed app.');
+  await ensureAndroidChannel();
+  const delay = Math.max(1, Number(delaySeconds) || 10);
+  const at = new Date(Date.now() + delay * 1000);
+  await LocalNotifications.schedule({
+    notifications: [{
+      id: TEST_NOTIFICATION_ID,
+      title: String(title).slice(0, 80),
+      body: String(body).slice(0, 240),
+      schedule: { at, allowWhileIdle: true },
+      isExactNotification: false,
+      channelId: CHANNEL_ID,
+      sound: 'astawash_reminder.wav',
+      foreground: true,
+      extra: { source: 'astawash', test: true }
+    }]
+  });
+  return { id: TEST_NOTIFICATION_ID, at: at.toISOString() };
 }
 
 async function addActionListener(callback) {
@@ -147,7 +174,8 @@ window.AstawashNativeNotifications = {
   checkPermissions,
   requestPermissions,
   sync,
-  addActionListener
+  addActionListener,
+  scheduleTestNotification
 };
 
 window.AstawashNativeShare = {

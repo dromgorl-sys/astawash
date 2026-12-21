@@ -6,7 +6,8 @@
     checkPermissions: async () => ({ supported: false, platform: 'web', permission: 'unsupported', enabled: false, granted: false }),
     requestPermissions: async () => ({ supported: false, platform: 'web', permission: 'unsupported', enabled: false, granted: false }),
     sync: async () => ({ scheduled: 0, omitted: 0 }),
-    addActionListener: async () => null
+    addActionListener: async () => null,
+    scheduleTestNotification: async () => { throw new Error('Test notifications are only available in the installed app.'); }
   };
   global.AstawashNativeShare = {
     isNative: () => false,

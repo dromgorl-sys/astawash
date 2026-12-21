@@ -72,7 +72,7 @@ const STRINGS = {
     settingsTitle: 'ቅንብሮች', language: 'ቋንቋ', defaultCalendar: 'ነባሪ ቀን መቁጠሪያ', darkMode: 'ጨለማ ገጽታ', defaultReminders: 'ነባሪ የማስታወሻ ጊዜያት',
     backupTitle: 'መጠባበቂያ (Backup)', backupBody: 'ወደ አዲስ ስልክ ሲቀይሩ የንብረት ዝርዝርዎን ፋይል ያውርዱ።', exportBackup: 'መጠባበቂያ አውርድ', importBackup: 'መጠባበቂያ አስገባ',
     privacyTitle: 'ግላዊነት', privacyBody: 'አስታዋሽ መለያ አይጠይቅም። ዝርዝሮችዎ በዚህ መሣሪያ ላይ ብቻ ይቀመጣሉ።', reminderTitle: 'ማስታወሻዎች እንዴት ይሰራሉ?', reminderBody: 'በተጫነው የስልክ መተግበሪያ ውስጥ አስታዋሽ ማንቂያዎችን በራሱ ያቀዳል። ቀን መቁጠሪያ ወይም ኢንተርኔት አያስፈልግም።',
-    nativeNotificationsTitle: 'የስልክ ማንቂያዎች', nativeNotificationsBodyNative: 'አስታዋሽ የተመረጡትን የማስታወሻ ጊዜያት በስልኩ ላይ በቀጥታ ያቀዳል። የቀን መቁጠሪያ አያስፈልግም።', nativeNotificationsBodyWeb: 'ቀጥተኛ የስልክ ማንቂያዎች በAndroid ላይ በተጫነው የAstawash መተግበሪያ ውስጥ ይሰራሉ። በዚህ ብራውዘር ውስጥ የቀን መቁጠሪያ ፋይል ወደ ቀን መቁጠሪያ ማስገባትን ይጠቀሙ።', nativeNotificationsEnable: 'የስልክ ማንቂያዎችን አንቃ', nativeNotificationsUpdate: 'ማንቂያዎችን አዘምን', nativeNotificationsGranted: 'የማንቂያ ፈቃድ ተሰጥቷል።', nativeNotificationsDenied: 'የማንቂያ ፈቃድ አልተሰጠም። በስልኩ ቅንብሮች ውስጥ ማንቂያዎችን ያንቁ።', nativeNotificationsPrompt: 'ማንቂያዎች ገና አልተነቁም።', nativeNotificationsUnsupported: 'በዚህ ብራውዘር ውስጥ የሚሰራ ቀጥተኛ የስልክ ማንቂያ የለም።', nativeNotificationsCount: '{{count}} ማንቂያዎች በስልኩ ላይ ተዘጋጅተዋል።', nativeNotificationsSavedScheduled: 'ንብረቱ ተቀምጧል፤ የስልክ ማንቂያዎች ተዘጋጅተዋል።', nativeNotificationsSavedPermissionNeeded: 'ንብረቱ ተቀምጧል። ማንቂያዎችን ለማግኘት የማሳወቂያ ፈቃድ ይስጡ።', nativeNotificationsLimit: '{{count}} ተጨማሪ ማንቂያዎች በመሣሪያው የማንቂያ ገደብ ምክንያት አልተዘጋጁም። አስታዋሽን በኋላ እንደገና ይክፈቱ።', nativeNotificationsApproximate: 'በAndroid ላይ የባትሪ ቁጠባ ወይም የስርዓት አስተዳደር ማንቂያውን በጥቂት ሊያዘገይ ይችላል።',
+    nativeNotificationsTitle: 'የስልክ ማንቂያዎች', nativeNotificationsBodyNative: 'አስታዋሽ የተመረጡትን የማስታወሻ ጊዜያት በስልኩ ላይ በቀጥታ ያቀዳል። የቀን መቁጠሪያ አያስፈልግም።', nativeNotificationsBodyWeb: 'ቀጥተኛ የስልክ ማንቂያዎች በAndroid ላይ በተጫነው የAstawash መተግበሪያ ውስጥ ይሰራሉ። በዚህ ብራውዘር ውስጥ የቀን መቁጠሪያ ፋይል ወደ ቀን መቁጠሪያ ማስገባትን ይጠቀሙ።', nativeNotificationsEnable: 'የስልክ ማንቂያዎችን አንቃ', nativeNotificationsUpdate: 'ማንቂያዎችን አዘምን', nativeNotificationsGranted: 'የማንቂያ ፈቃድ ተሰጥቷል።', nativeNotificationsDenied: 'የማንቂያ ፈቃድ አልተሰጠም። በስልኩ ቅንብሮች ውስጥ ማንቂያዎችን ያንቁ።', nativeNotificationsPrompt: 'ማንቂያዎች ገና አልተነቁም።', nativeNotificationsUnsupported: 'በዚህ ብራውዘር ውስጥ የሚሰራ ቀጥተኛ የስልክ ማንቂያ የለም።', nativeNotificationsCount: '{{count}} ማንቂያዎች በስልኩ ላይ ተዘጋጅተዋል።', nativeNotificationsSavedScheduled: 'ንብረቱ ተቀምጧል፤ የስልክ ማንቂያዎች ተዘጋጅተዋል።', nativeNotificationsSavedPermissionNeeded: 'ንብረቱ ተቀምጧል። ማንቂያዎችን ለማግኘት የማሳወቂያ ፈቃድ ይስጡ።', nativeNotificationsLimit: '{{count}} ተጨማሪ ማንቂያዎች በመሣሪያው የማንቂያ ገደብ ምክንያት አልተዘጋጁም። አስታዋሽን በኋላ እንደገና ይክፈቱ።', nativeNotificationsApproximate: 'በAndroid ላይ የባትሪ ቁጠባ ወይም የስርዓት አስተዳደር ማንቂያውን በጥቂት ሊያዘገይ ይችላል።', nativeTestButton: 'የሙከራ ማሳወቂያ ላክ (10 ሰከንድ)', nativeTestScheduled: 'የሙከራ ማሳወቂያው በ10 ሰከንድ ውስጥ ይመጣል። መተግበሪያውን ዝጉ ወይም ስክሪኑን አጥፉና ይመልከቱ።', nativeTestFailed: 'የሙከራ ማሳወቂያውን ማቀድ አልተቻለም።',
     enableBadge: 'የመተግበሪያ ባጅ ፍቀድ', badgeBody: 'ባጅ በሚደግፉ የተጫኑ መተግበሪያዎች ላይ ቁጥር ያሳያል። የስልክ ቀን መቁጠሪያ ማንቂያዎችን አይተካም።', install: 'ወደ መነሻ ማያ ገጽ ጫን',
     saved: 'ተቀምጧል', deleted: 'ተሰርዟል', backupDone: 'መጠባበቂያው ወርዷል', backupRestored: 'መጠባበቂያው ተመልሷል', calendarDownloaded: 'የቀን መቁጠሪያ ፋይሉ ወርዷል', permissionGranted: 'ፈቃድ ተሰጥቷል', permissionDenied: 'ፈቃድ አልተሰጠም',
     nameRequired: 'የነገሩን ስም ያስገቡ።', dateRequired: 'ትክክለኛ የወደፊት ቀን ይምረጡ።', noFutureItems: 'ወደፊት የሚያልቅ ንብረት የለም።', selectAtLeastOne: 'ቢያንስ አንድ ነገር ይምረጡ።', selectReminder: 'ቢያንስ አንድ የማስታወሻ ጊዜ ይምረጡ።',
@@ -109,7 +109,7 @@ const STRINGS = {
     settingsTitle: 'Settings', language: 'Language', defaultCalendar: 'Default calendar', darkMode: 'Dark appearance', defaultReminders: 'Default reminder times',
     backupTitle: 'Backup', backupBody: 'Download a copy of your item list before moving to a new phone.', exportBackup: 'Download backup', importBackup: 'Restore backup',
     privacyTitle: 'Privacy', privacyBody: 'Astawash does not require an account. Your records stay inside Astawash on this device.', reminderTitle: 'How reminders work', reminderBody: 'In the installed mobile app, Astawash schedules reminders directly on the phone. No calendar app or internet connection is needed.',
-    nativeNotificationsTitle: 'Device notifications', nativeNotificationsBodyNative: 'Astawash schedules each saved reminder directly on this phone. You do not need a calendar app.', nativeNotificationsBodyWeb: 'Direct device notifications are available in the installed Android app. In this browser, use calendar export for scheduled alerts.', nativeNotificationsEnable: 'Enable device reminders', nativeNotificationsUpdate: 'Refresh scheduled reminders', nativeNotificationsGranted: 'Notification permission is enabled.', nativeNotificationsDenied: 'Notification permission is off. Enable notifications for Astawash in your device settings.', nativeNotificationsPrompt: 'Notifications have not been enabled yet.', nativeNotificationsUnsupported: 'Direct device notifications are not available in this browser.', nativeNotificationsCount: '{{count}} reminders scheduled on this device.', nativeNotificationsSavedScheduled: 'Saved. Your phone reminders are now scheduled.', nativeNotificationsSavedPermissionNeeded: 'Item saved. Allow Astawash notifications to receive its reminders.', nativeNotificationsLimit: '{{count}} additional reminders could not be queued within the device notification limit. Reopen Astawash later to refresh the schedule.', nativeNotificationsApproximate: 'On Android, battery optimisation and system power management can delay a notification slightly.',
+    nativeNotificationsTitle: 'Device notifications', nativeNotificationsBodyNative: 'Astawash schedules each saved reminder directly on this phone. You do not need a calendar app.', nativeNotificationsBodyWeb: 'Direct device notifications are available in the installed Android app. In this browser, use calendar export for scheduled alerts.', nativeNotificationsEnable: 'Enable device reminders', nativeNotificationsUpdate: 'Refresh scheduled reminders', nativeNotificationsGranted: 'Notification permission is enabled.', nativeNotificationsDenied: 'Notification permission is off. Enable notifications for Astawash in your device settings.', nativeNotificationsPrompt: 'Notifications have not been enabled yet.', nativeNotificationsUnsupported: 'Direct device notifications are not available in this browser.', nativeNotificationsCount: '{{count}} reminders scheduled on this device.', nativeNotificationsSavedScheduled: 'Saved. Your phone reminders are now scheduled.', nativeNotificationsSavedPermissionNeeded: 'Item saved. Allow Astawash notifications to receive its reminders.', nativeNotificationsLimit: '{{count}} additional reminders could not be queued within the device notification limit. Reopen Astawash later to refresh the schedule.', nativeNotificationsApproximate: 'On Android, battery optimisation and system power management can delay a notification slightly.', nativeTestButton: 'Send test notification (10 seconds)', nativeTestScheduled: 'Test notification scheduled for 10 seconds from now. Close the app or lock the screen to check it.', nativeTestFailed: 'Could not schedule the test notification.',
     enableBadge: 'Allow app badge', badgeBody: 'Shows a count on installed apps on supported devices. It does not replace phone-calendar alarms.', install: 'Install on home screen',
     saved: 'Saved', deleted: 'Deleted', backupDone: 'Backup downloaded', backupRestored: 'Backup restored', calendarDownloaded: 'Calendar file downloaded', permissionGranted: 'Permission granted', permissionDenied: 'Permission was not granted',
     nameRequired: 'Please enter an item name.', dateRequired: 'Choose a valid date in the future.', noFutureItems: 'There are no future expiry dates to export.', selectAtLeastOne: 'Select at least one item.', selectReminder: 'Choose at least one reminder time.',
@@ -628,7 +628,7 @@ function renderNativeNotificationsCard() {
   const limitText = status.omitted > 0 ? `<p class="field-hint">${escapeHtml(t('nativeNotificationsLimit', { count: status.omitted }))}</p>` : '';
   const approximateText = status.platform === 'android' ? `<p class="field-hint">${escapeHtml(t('nativeNotificationsApproximate'))}</p>` : '';
   const errorText = status.error ? `<p class="field-hint">${escapeHtml(status.error)}</p>` : '';
-  return `<section class="settings-card"><h2>${escapeHtml(t('nativeNotificationsTitle'))}</h2><p>${escapeHtml(t('nativeNotificationsBodyNative'))}</p><div class="setting-line"><div class="setting-copy"><strong>${escapeHtml(statusText)}</strong><span>${escapeHtml(status.platform === 'ios' ? 'iOS' : 'Android')}</span></div></div>${countText}${limitText}${approximateText}${errorText}<button class="primary-button full" type="button" data-action="native-notifications-enable">${escapeHtml(buttonLabel)}</button></section>`;
+  return `<section class="settings-card"><h2>${escapeHtml(t('nativeNotificationsTitle'))}</h2><p>${escapeHtml(t('nativeNotificationsBodyNative'))}</p><div class="setting-line"><div class="setting-copy"><strong>${escapeHtml(statusText)}</strong><span>${escapeHtml(status.platform === 'ios' ? 'iOS' : 'Android')}</span></div></div>${countText}${limitText}${approximateText}${errorText}<button class="primary-button full" type="button" data-action="native-notifications-enable">${escapeHtml(buttonLabel)}</button><button class="secondary-button full native-test-button" type="button" data-action="native-notifications-test">${escapeHtml(t('nativeTestButton'))}</button></section>`;
 }
 
 function renderSettings() {
@@ -1226,6 +1226,37 @@ async function enableNativeReminders() {
   }
 }
 
+// TEMPORARY: schedules a test notification 10 seconds from now so device alerts
+// can be verified without waiting for a real reminder date. Remove on request.
+async function sendTestNotification() {
+  const bridge = window.AstawashNativeNotifications;
+  if (!bridge || typeof bridge.isNative !== 'function' || !bridge.isNative() || typeof bridge.scheduleTestNotification !== 'function') {
+    showToast(t('nativeNotificationsUnsupported'));
+    return;
+  }
+  try {
+    let permission = await bridge.checkPermissions();
+    if (!permission.granted) permission = await bridge.requestPermissions();
+    state.nativeNotificationStatus = { ...state.nativeNotificationStatus, ...permission, checked: true };
+    if (!permission.granted) {
+      showToast(t('nativeNotificationsDenied'));
+      if (state.route === 'settings') renderSettings();
+      return;
+    }
+    const english = state.settings.language === 'en';
+    await bridge.scheduleTestNotification({
+      title: english ? 'Astawash test reminder' : 'የአስታዋሽ የሙከራ ማስታወሻ',
+      body: english ? 'Test notification works. Your expiry reminders will look like this.' : 'የሙከራ ማሳወቂያው ይሰራል። የእርስዎ የማለቂያ ማስታወሻዎች እንደዚህ ይመስላሉ።',
+      delaySeconds: 10
+    });
+    showToast(t('nativeTestScheduled'));
+    if (state.route === 'settings') renderSettings();
+  } catch (error) {
+    console.error('Astawash test notification failed:', error);
+    showToast(error?.message || t('nativeTestFailed'));
+  }
+}
+
 async function registerNativeNotificationActionListener() {
   const bridge = window.AstawashNativeNotifications;
   if (!bridge || typeof bridge.isNative !== 'function' || !bridge.isNative() || typeof bridge.addActionListener !== 'function') return;
@@ -1233,6 +1264,8 @@ async function registerNativeNotificationActionListener() {
     await bridge.addActionListener((action) => {
       const notification = action?.notification || action || {};
       const extra = notification.extra || notification.data || {};
+      // TEMPORARY: tapping the test notification should not change the screen.
+      if (extra.test) return;
       const item = state.items.find((entry) => entry.id === extra.itemId);
       if (item) { state.detailId = item.id; navigate('detail'); }
       else navigate('alerts');
@@ -1608,6 +1641,7 @@ function handleAction(action, element) {
     case 'backup-import': document.getElementById('backup-file-input').click(); break;
     case 'install': installApp(); break;
     case 'native-notifications-enable': enableNativeReminders(); break;
+    case 'native-notifications-test': sendTestNotification(); break;
     case 'install-help': navigate('install-help'); break;
     default: break;
   }
