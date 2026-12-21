@@ -108,6 +108,16 @@ jobs:
             echo "kind=debug-test-build" >> "$GITHUB_OUTPUT"
           fi
 
+      - name: Verify APK alignment, signature and Android package metadata
+        shell: bash
+        env:
+          APK_PATH: ${{ steps.apk.outputs.path }}
+        run: |
+          BUILD_TOOLS="$ANDROID_HOME/build-tools/36.0.0"
+          "$BUILD_TOOLS/zipalign" -c -v 4 "$APK_PATH"
+          "$BUILD_TOOLS/apksigner" verify --verbose --print-certs "$APK_PATH"
+          "$BUILD_TOOLS/aapt" dump badging "$APK_PATH" | sed -n '1,8p'
+
       - name: Upload APK build artifact
         uses: actions/upload-artifact@v7
         with:

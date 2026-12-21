@@ -156,3 +156,10 @@ Astawash is intended to be distributed from GitHub, not through Google Play. The
 Users download the signed APK from GitHub Releases and install it on Android. Android may ask them to allow installation from the browser or file manager used to open the file. No Play Store developer account is required. Keep the signing key backed up and never commit it to the public repository.
 
 The iPhone experience remains the PWA installed from Safari's Add to Home Screen. The native local-notification APK in this repository is for Android distribution.
+
+
+## Android local reminders and direct APK download
+
+The Android application uses its own on-device local notifications. A calendar app is not required for expiry reminders; the `.ics` export is an optional calendar-copy feature. When a user saves an item with future reminder intervals, Astawash requests notification permission and schedules the selected reminders on that phone.
+
+The Android APK is published as a direct download on the public GitHub Releases page: https://github.com/dromgorl-sys/astawash/releases/tag/android-latest. Android users can open that page on their phone and tap the `.apk` asset directly without signing in, opening Actions, or extracting a ZIP.

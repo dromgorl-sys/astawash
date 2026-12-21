@@ -69,29 +69,36 @@ function sync(notifications = []) {
     if (!permission.granted) throw new Error('Notification permission is not enabled.');
     await ensureAndroidChannel();
 
-    // Cancel only Astawash-owned pending notifications; leave other plugin notifications alone.
+    // This plugin is dedicated to Astawash reminders in this app. Replace the full
+    // pending set so edits, deletes, imports and repeated syncs cannot leave stale alarms.
     const pending = await LocalNotifications.getPending();
-    const ownIds = (pending?.notifications || [])
-      .filter((entry) => {
-        const metadata = entry?.extra || entry?.data || {};
-        return metadata.source === 'astawash';
-      })
+    const pendingIds = (pending?.notifications || [])
       .map((entry) => ({ id: Number(entry.id) }))
       .filter((entry) => Number.isInteger(entry.id));
-    if (ownIds.length) await LocalNotifications.cancel({ notifications: ownIds });
+    if (pendingIds.length) await LocalNotifications.cancel({ notifications: pendingIds });
 
     const normalized = (notifications || []).map((notification) => ({
       ...notification,
-      schedule: { ...notification.schedule, at: new Date(notification.schedule.at) },
-      // Expiry reminders do not need exact-to-the-minute alarms. This avoids asking
-      // Android users for the special Alarms & reminders permission.
+      schedule: {
+        ...notification.schedule,
+        at: new Date(notification.schedule.at),
+        // Allow an inexact reminder to pass through Doze where Android permits it.
+        // Expiry reminders do not need exact-to-the-minute scheduling or special access.
+        allowWhileIdle: true
+      },
       isExactNotification: false,
       channelId: CHANNEL_ID,
       sound: 'astawash_reminder.wav',
       foreground: true
     }));
-    if (normalized.length) await LocalNotifications.schedule({ notifications: normalized });
-    return { scheduled: normalized.length, omitted: 0 };
+    if (!normalized.length) return { scheduled: 0, omitted: 0, warning: null };
+    const result = await LocalNotifications.schedule({ notifications: normalized });
+    const scheduled = Array.isArray(result?.notifications) ? result.notifications.length : normalized.length;
+    return {
+      scheduled,
+      omitted: Math.max(0, normalized.length - scheduled),
+      warning: result?.warning?.message || null
+    };
   };
   syncQueue = syncQueue.then(task, task);
   return syncQueue;
