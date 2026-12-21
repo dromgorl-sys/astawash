@@ -1,5 +1,7 @@
 import { Capacitor } from '@capacitor/core';
 import { LocalNotifications } from '@capacitor/local-notifications';
+import { Filesystem, Directory, Encoding } from '@capacitor/filesystem';
+import { Share } from '@capacitor/share';
 
 const CHANNEL_ID = 'astawash-reminders';
 let syncQueue = Promise.resolve();
@@ -109,6 +111,36 @@ async function addActionListener(callback) {
   return LocalNotifications.addListener('localNotificationActionPerformed', callback);
 }
 
+async function shareFile({ filename, content, title = 'Astawash', dialogTitle = 'Share' }) {
+  if (!isNative()) throw new Error('Native sharing is not available.');
+  const safeName = String(filename || 'astawash.txt').replace(/[^a-zA-Z0-9._-]/g, '_');
+  const written = await Filesystem.writeFile({
+    path: safeName,
+    data: String(content ?? ''),
+    directory: Directory.Cache,
+    encoding: Encoding.UTF8
+  });
+  try {
+    // Opens the Android share sheet with the file attached (for example an
+    // .ics file offered to the user's calendar app). The chooser result is
+    // reported back by the Share plugin; a cancelled chooser rejects.
+    const result = await Share.share({
+      title,
+      dialogTitle,
+      files: [written.uri]
+    });
+    return { shared: true, activityType: result?.activityType || '' };
+  } catch (error) {
+    const message = String(error?.message || '');
+    if (/cancel/i.test(message)) {
+      const cancelled = new Error('Share cancelled');
+      cancelled.name = 'AbortError';
+      throw cancelled;
+    }
+    throw error;
+  }
+}
+
 window.AstawashNativeNotifications = {
   isNative,
   getPlatform,
@@ -116,4 +148,9 @@ window.AstawashNativeNotifications = {
   requestPermissions,
   sync,
   addActionListener
+};
+
+window.AstawashNativeShare = {
+  isNative,
+  shareFile
 };

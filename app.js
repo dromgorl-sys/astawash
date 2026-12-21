@@ -63,7 +63,7 @@ const STRINGS = {
     chooseItems: 'ደረጃ 1 · ነገሮችን ይምረጡ', downloadStep: 'ደረጃ 2 · ይክፈቱ ወይም ያውርዱ', finishStep: 'ደረጃ 3 · ያስገቡ', selectAll: 'ሁሉንም ምረጥ', selectedItems: 'የተመረጡ ነገሮች', reminderTimes: 'የማስታወሻ ጊዜያት', continue: 'ቀጥል', downloadICS: 'የቀን መቁጠሪያ ፋይል አውርድ',
     calendarPrivacy: 'ይህ ፋይል በስልክዎ ላይ በአካባቢው ይፈጠራል። የንብረት ዝርዝሮችዎ ወደ ሰርቨር አይላኩም።', calendarReminderScope: 'እያንዳንዱ ንብረት የተቀመጠለትን የራሱን የማስታወሻ ጊዜ ይጠቀማል።', readyFileBody: 'ወደ ቀን መቁጠሪያ ላክ የሚለውን ይጫኑ። የ.ics ፋይል ማጋራትን የሚደግፉ ብራውዘሮች የመሳሪያውን የማጋሪያ ምናሌ ይከፍታሉ፤ ሌሎቹ ፋይሉን ለማስገባት ያወርዳሉ።',
     sendToCalendar: 'ወደ ቀን መቁጠሪያ ላክ', downloadFallback: 'ፋይሉን አውርድ', calendarShareHint: 'የቀን መቁጠሪያ መተግበሪያ ይምረጡና ክስተቶቹን ማከል ያረጋግጡ።', calendarActionHint: 'ይህ ብራውዘር ፋይል ማጋራትን ከደገፈ የማጋሪያ ምናሌውን ያሳያል። ካልደገፈ የ.ics ፋይሉ ይወርዳል፤ ከFiles/Downloads ከፍተው ወደ ቀን መቁጠሪያ ያስገቡ።',
-    calendarShareSent: 'የቀን መቁጠሪያ ፋይሉ ወደ መሳሪያዎ ተልኳል።', calendarShareCancelled: 'ማጋራቱ ተሰርዟል። እንደገና መሞከር ይችላሉ።', calendarShareUnavailable: 'የቀን መቁጠሪያ ፋይሉን ማጋራት አልተቻለም። ከታች ያለውን «ፋይሉን አውርድ» ቁልፍ ይጠቀሙ።', calendarDownloadFallbackNotice: 'ይህ ብራውዘር የቀን መቁጠሪያ ፋይል በቀጥታ ማጋራትን አይደግፍም። .ics ፋይሉ ወርዷል፤ ከFiles/Downloads ከፍተው ወደ Calendar ያስገቡ።', calendarShareErrorManual: 'የማጋራት ሙከራው አልተሳካም። ከታች ያለውን «ፋይሉን አውርድ» ቁልፍ ይጠቀሙ።',
+    calendarShareSent: 'የቀን መቁጠሪያ ፋይሉ ወደ መሳሪያዎ ተልኳል።', calendarShareCancelled: 'ማጋራቱ ተሰርዟል። እንደገና መሞከር ይችላሉ።', calendarShareUnavailable: 'የቀን መቁጠሪያ ፋይሉን ማጋራት አልተቻለም። ከታች ያለውን «ፋይሉን አውርድ» ቁልፍ ይጠቀሙ።', calendarDownloadFallbackNotice: 'ይህ ብራውዘር የቀን መቁጠሪያ ፋይል በቀጥታ ማጋራትን አይደግፍም። .ics ፋይሉ ወርዷል፤ ከFiles/Downloads ከፍተው ወደ Calendar ያስገቡ።', calendarShareErrorManual: 'የማጋራት ሙከራው አልተሳካም። ከታች ያለውን «ፋይሉን አውርድ» ቁልፍ ይጠቀሙ።', calendarShareErrorNative: 'የማጋሪያ ምናሌውን መክፈት አልተቻለም። እንደገና ይሞክሩ።', calendarActionHintNative: 'ከማጋሪያ ምናሌው ውስጥ የቀን መቁጠሪያ መተግበሪያዎን ይምረጡና ክስተቶቹን ማከል ያረጋግጡ።',
     calendarShareDoneBody: 'በማጋሪያ ምናሌው ውስጥ Calendar ከታየ ይምረጡትና Add/Save ያረጋግጡ። ካልታየ .ics ፋይሉን ወደ Files ያስቀምጡና ከዚያ ይክፈቱት።', calendarDownloadDoneBody: 'የ.ics ፋይሉ ወርዷል። ከDownloads ወይም Files ይክፈቱትና ወደ ቀን መቁጠሪያ ያስገቡ።',
     android: 'አንድሮይድ', iphone: 'አይፎን', androidInstruction: 'የወረደውን .ics ፋይል ከFiles ወይም Downloads ይክፈቱ፣ ከዚያ Calendar መተግበሪያን ይምረጡና Import/Add ያረጋግጡ።',
     iphoneInstruction: 'የ.ics ፋይሉን ከFiles ወይም Safari ይክፈቱ። ካስፈለገ Share በመጫን Calendar ይምረጡና Add All ያረጋግጡ።', androidShareInstruction: 'Calendar በማጋሪያ ምናሌው ውስጥ ከታየ ይምረጡና Import/Add ያረጋግጡ። ካልታየ ፋይሉን ያስቀምጡና ከFiles/Downloads ይክፈቱት።', iphoneShareInstruction: 'Calendar ከታየ ይምረጡና Add All ያረጋግጡ። ካልታየ ፋይሉን ወደ Files ያስቀምጡና ከዚያ ይክፈቱት።',
@@ -99,7 +99,7 @@ const STRINGS = {
     chooseItems: 'Step 1 · Choose items', downloadStep: 'Step 2 · Open or download', finishStep: 'Step 3 · Import', selectAll: 'Select all', selectedItems: 'Selected items', reminderTimes: 'Reminder times', continue: 'Continue', downloadICS: 'Download calendar file',
     calendarPrivacy: 'This file is generated locally on your device. Your item details are not uploaded to a server.', calendarReminderScope: 'Each item uses its own saved reminder times. Calendar alarms are generated from those settings.',
     sendToCalendar: 'Send to Calendar', downloadFallback: 'Download the file', calendarShareHint: 'Choose a calendar app, then confirm adding the events.', calendarActionHint: 'If this browser supports calendar-file sharing, it opens the device share panel. Otherwise, Astawash downloads the .ics file for manual import.',
-    calendarShareSent: 'The calendar file was handed to your device.', calendarShareCancelled: 'Sharing was cancelled. You can try again.', calendarShareUnavailable: 'Astawash could not share the calendar file. Use the download button below.', calendarDownloadFallbackNotice: 'This browser cannot share calendar files directly. The .ics file has been downloaded; open it from Files or Downloads to import it into Calendar.', calendarShareErrorManual: 'The sharing attempt did not work. Use the download button below to continue.',
+    calendarShareSent: 'The calendar file was handed to your device.', calendarShareCancelled: 'Sharing was cancelled. You can try again.', calendarShareUnavailable: 'Astawash could not share the calendar file. Use the download button below.', calendarDownloadFallbackNotice: 'This browser cannot share calendar files directly. The .ics file has been downloaded; open it from Files or Downloads to import it into Calendar.', calendarShareErrorManual: 'The sharing attempt did not work. Use the download button below to continue.', calendarShareErrorNative: 'Could not open the share panel. Please try again.', calendarActionHintNative: 'Choose your calendar app from the share panel, then confirm adding the events.',
     calendarShareDoneBody: 'Choose Calendar if it appears in the share options, then confirm Add/Save. If Calendar is not listed, save the .ics file to Files and open it from there. Astawash cannot verify that the events were imported.', calendarDownloadDoneBody: 'The .ics file was downloaded. Open it from Downloads or Files and choose Calendar or Import.',
     readyFile: 'Your calendar file is ready', readyFileBody: 'Tap Send to Calendar. Browsers that support calendar-file sharing open the device share panel; other browsers download the .ics file for manual import.',
     android: 'Android', iphone: 'iPhone', androidInstruction: 'Open the downloaded .ics file from Files or Downloads, choose a Calendar app, then confirm Import/Add.',
@@ -758,8 +758,11 @@ function renderCalendar() {
       const reason = hasSavedTimes ? t('calendarReminderDatesPassed') : t('calendarNoReminderConfigured');
       return `<p><strong>${escapeHtml(item.name)}</strong> · ${escapeHtml(dateForUser(item.expiryISO).main)} — ${escapeHtml(reason)}</p>`;
     }).join('')}</div>` : '';
-    const shareErrorNotice = state.calendarShareError ? `<div class="calendar-warning">${escapeHtml(t('calendarShareErrorManual'))}</div>` : '';
-    content = `<h2>${escapeHtml(t('downloadStep'))}</h2><p>${escapeHtml(t('readyFileBody'))}</p><div class="summary-grid"><div class="summary-tile"><strong>${selected.length}</strong><span>${escapeHtml(t('selectedItems'))}</span></div><div class="summary-tile"><strong>${counts.events}</strong><span>${escapeHtml(t('events'))}</span></div><div class="summary-tile"><strong>${counts.alarms}</strong><span>${escapeHtml(t('alarms'))}</span></div><div class="summary-tile"><strong>${counts.configuredItems}</strong><span>${escapeHtml(t('itemsWithAlarms'))}</span></div></div><div class="section-row"><h2>${escapeHtml(t('savedSchedules'))}</h2></div><div class="calendar-schedule-list">${scheduleRows}</div>${noAlarmNote}<p class="field-hint">${escapeHtml(t('calendarPrivacy'))}</p><p class="field-hint">${escapeHtml(t('calendarActionHint'))}</p>${shareErrorNotice}<div class="form-actions"><button class="ghost-button" type="button" data-action="calendar-back">← ${escapeHtml(t('back'))}</button><div class="form-action-right calendar-actions"><button class="secondary-button" type="button" data-action="calendar-download" ${!selected.length ? 'disabled' : ''}>↓ ${escapeHtml(t('downloadFallback'))}</button><button class="primary-button" type="button" data-action="calendar-open" ${!selected.length ? 'disabled' : ''}>▣ ${escapeHtml(t('sendToCalendar'))}</button></div></div>`;
+    const nativeShare = nativeShareBridge();
+    const shareErrorNotice = state.calendarShareError ? `<div class="calendar-warning">${escapeHtml(t(nativeShare ? 'calendarShareErrorNative' : 'calendarShareErrorManual'))}</div>` : '';
+    const actionHint = t(nativeShare ? 'calendarActionHintNative' : 'calendarActionHint');
+    const downloadButton = nativeShare ? '' : `<button class="secondary-button" type="button" data-action="calendar-download" ${!selected.length ? 'disabled' : ''}>↓ ${escapeHtml(t('downloadFallback'))}</button>`;
+    content = `<h2>${escapeHtml(t('downloadStep'))}</h2><p>${escapeHtml(t('readyFileBody'))}</p><div class="summary-grid"><div class="summary-tile"><strong>${selected.length}</strong><span>${escapeHtml(t('selectedItems'))}</span></div><div class="summary-tile"><strong>${counts.events}</strong><span>${escapeHtml(t('events'))}</span></div><div class="summary-tile"><strong>${counts.alarms}</strong><span>${escapeHtml(t('alarms'))}</span></div><div class="summary-tile"><strong>${counts.configuredItems}</strong><span>${escapeHtml(t('itemsWithAlarms'))}</span></div></div><div class="section-row"><h2>${escapeHtml(t('savedSchedules'))}</h2></div><div class="calendar-schedule-list">${scheduleRows}</div>${noAlarmNote}<p class="field-hint">${escapeHtml(t('calendarPrivacy'))}</p><p class="field-hint">${escapeHtml(actionHint)}</p>${shareErrorNotice}<div class="form-actions"><button class="ghost-button" type="button" data-action="calendar-back">← ${escapeHtml(t('back'))}</button><div class="form-action-right calendar-actions">${downloadButton}<button class="primary-button" type="button" data-action="calendar-open" ${!selected.length ? 'disabled' : ''}>▣ ${escapeHtml(t('sendToCalendar'))}</button></div></div>`;
   } else {
     const shared = state.calendarDelivery === 'shared';
     const resultBody = shared ? t('calendarShareDoneBody') : t('calendarDownloadDoneBody');
@@ -973,6 +976,12 @@ function createCalendarExportPayload(selected) {
   return { selected, sequence, content, filename, file };
 }
 
+function nativeShareBridge() {
+  const bridge = window.AstawashNativeShare;
+  if (!bridge || typeof bridge.isNative !== 'function' || !bridge.isNative() || typeof bridge.shareFile !== 'function') return null;
+  return bridge;
+}
+
 function canShareCalendarFile(file) {
   // File sharing is not available in every browser. Check support for this
   // exact File (including its text/calendar MIME type) before opening the OS
@@ -1050,6 +1059,38 @@ async function openCalendarFile() {
     console.error('Astawash could not prepare the calendar file:', error);
     showToast(t('calendarShareUnavailable'));
     return;
+  }
+
+  // In the installed Android app, open the system share panel with the .ics
+  // file attached so the user can hand it directly to a calendar app.
+  const nativeShare = nativeShareBridge();
+  if (nativeShare) {
+    try {
+      await nativeShare.shareFile({
+        filename: payload.filename,
+        content: payload.content,
+        title: t('calendarTitle'),
+        dialogTitle: t('sendToCalendar')
+      });
+      try {
+        await recordCalendarExport(payload.selected, payload.sequence, 'share');
+      } catch (error) {
+        console.warn('The calendar was shared, but its export status could not be saved:', error);
+      }
+      await showCalendarExportComplete('shared');
+      showToast(t('calendarShareSent'));
+      return;
+    } catch (error) {
+      if (error && error.name === 'AbortError') {
+        showToast(t('calendarShareCancelled'));
+        return;
+      }
+      console.warn('The native calendar-file share failed:', error);
+      state.calendarShareError = true;
+      render();
+      showToast(t('calendarShareUnavailable'));
+      return;
+    }
   }
 
   // On browsers that explicitly support sharing this .ics File, open the
@@ -1438,13 +1479,27 @@ function makeBackup() {
   };
 }
 
-function downloadBackup() {
+async function downloadBackup() {
   const backup = makeBackup();
-  const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
+  const filename = `astawash-backup-${todayISO()}.json`;
+  const content = JSON.stringify(backup, null, 2);
+  const nativeShare = nativeShareBridge();
+  if (nativeShare) {
+    try {
+      await nativeShare.shareFile({ filename, content, title: t('backupTitle'), dialogTitle: t('exportBackup') });
+      showToast(t('backupDone'));
+    } catch (error) {
+      if (error && error.name === 'AbortError') return;
+      console.warn('Astawash native backup share failed:', error);
+      showToast(t('calendarShareUnavailable'));
+    }
+    return;
+  }
+  const blob = new Blob([content], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;
-  link.download = `astawash-backup-${todayISO()}.json`;
+  link.download = filename;
   document.body.appendChild(link);
   link.click();
   link.remove();

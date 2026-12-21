@@ -52,6 +52,8 @@ A plain HTTP address such as `http://192.168.x.x:8080` on a local Wi-Fi network 
 
 ## Calendar alarms, banner, and badge
 
+In the installed Android app, **Send to Calendar** uses the native Capacitor bridge (`window.AstawashNativeShare`): the `.ics` file is written to the app cache with `@capacitor/filesystem` and handed to Android's share panel with `@capacitor/share`, so the user picks their calendar app and confirms the import. The **Device notifications** card in Settings schedules reminders directly on the phone with `@capacitor/local-notifications`, so a calendar app is optional. Backup export in the installed app also uses the native share panel because WebView downloads are not available.
+
 For the pure browser PWA, the phone calendar is the scheduled alarm mechanism. The Capacitor Android build instead schedules device-local notifications directly. Astawash creates the `.ics` file locally; it does not send item data to a server. The primary **Send to Calendar** action uses progressive enhancement:
 
 1. Astawash creates a `File` with the standard `text/calendar` MIME type.

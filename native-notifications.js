@@ -8,4 +8,8 @@
     sync: async () => ({ scheduled: 0, omitted: 0 }),
     addActionListener: async () => null
   };
+  global.AstawashNativeShare = {
+    isNative: () => false,
+    shareFile: async () => { throw new Error('Native sharing is not available.'); }
+  };
 })(window);
