@@ -187,17 +187,17 @@ assert.equal(atNativeTrigger.notifications.length, 0);
 
 // The native bridge explicitly schedules inexact alarms and never asks for exact-alarm permission.
 const nativeBridgeSource = fs.readFileSync(path.join(__dirname, '..', 'native/native-notifications-entry.mjs'), 'utf8');
-assert.match(nativeBridgeSource, /isExactNotification:\\s*false/);
+assert.match(nativeBridgeSource, /isExactNotification:\s*false/);
 assert.doesNotMatch(nativeBridgeSource, /changeExactNotificationSetting|SCHEDULE_EXACT_ALARM/);
-assert.match(nativeBridgeSource, /LocalNotifications\\.createChannel/);
+assert.match(nativeBridgeSource, /LocalNotifications\.createChannel/);
 const appSourceForNotificationChecks = fs.readFileSync(path.join(__dirname, '..', 'app.js'), 'utf8');
-assert.match(appSourceForNotificationChecks, /async function enableNativeRemindersForSavedItem\\(item\\)/);
-assert.match(appSourceForNotificationChecks, /await enableNativeRemindersForSavedItem\\(item\\)/, 'Saving an item with reminder intervals must request native notification permission and schedule device alarms');
+assert.match(appSourceForNotificationChecks, /async function enableNativeRemindersForSavedItem\(item\)/);
+assert.match(appSourceForNotificationChecks, /await enableNativeRemindersForSavedItem\(item\)/, 'Saving an item with reminder intervals must request native notification permission and schedule device alarms');
 assert.match(appSourceForNotificationChecks, /nativeNotificationsSavedPermissionNeeded/);
-assert.match(nativeBridgeSource, /sound:\\s*'astawash_reminder\\.wav'/);
-assert.match(nativeBridgeSource, /const pendingIds = \\(pending\\?\\.notifications \\|\\| \\[\\]\\)/);
-assert.match(nativeBridgeSource, /allowWhileIdle:\\s*true/);
-assert.match(nativeBridgeSource, /result\\?\\.notifications/);
+assert.match(nativeBridgeSource, /sound:\s*'astawash_reminder\.wav'/);
+assert.match(nativeBridgeSource, /const pendingIds = \(pending\?\.notifications \|\| \[\]\)/);
+assert.match(nativeBridgeSource, /allowWhileIdle:\s*true/);
+assert.match(nativeBridgeSource, /result\?\.notifications/);
 const capacitorConfig = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'capacitor.config.json'), 'utf8'));
 assert.equal(capacitorConfig.appId, 'com.astawash.app');
 assert.equal(capacitorConfig.plugins.LocalNotifications.sound, 'astawash_reminder.wav');
